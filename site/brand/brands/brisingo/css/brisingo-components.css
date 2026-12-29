@@ -1,0 +1,19 @@
+/* Brisingo components. Load shared/css/mirloom-shared.css and tokens/brisingo-tokens.css first, and put class="brisingo" on <body>. */
+/* The brand's values for the shared parts in shared/css/mirloom-shared.css. */
+.brisingo,.brisingo [data-theme]{--m-canvas:var(--brisingo-canvas);--m-surface:var(--brisingo-surface);--m-raised:var(--brisingo-raised);--m-ink:var(--brisingo-ink);--m-muted:var(--brisingo-muted);--m-line:var(--brisingo-line);--m-control-line:var(--brisingo-control-line);--m-accent:var(--brisingo-accent);--m-on-accent:var(--brisingo-on-accent);--m-accent-hover:var(--brisingo-accent-hover);--m-focus:var(--brisingo-focus);--m-danger:var(--brisingo-danger);--m-font-ui:var(--brisingo-font);--m-logo-height:40px}
+.brisingo{margin:0;background:var(--brisingo-canvas);color:var(--brisingo-ink);font:400 19px/1.5 var(--brisingo-font);word-spacing:.07em}
+.brisingo :where(h1,h2,h3,p,ul,ol,figure,dl,dd,pre){margin:0;padding:0}
+.brisingo :where(h1,h2,h3){font-weight:650;text-wrap:balance}
+.brisingo :where(h1){font-size:clamp(38px,4.9vw,62px);line-height:1.02;letter-spacing:-.012em}
+.brisingo :where(h2){font-size:clamp(31px,3.7vw,48px);line-height:1.08;letter-spacing:-.008em}
+.brisingo :where(h3){font-size:23px;line-height:1.25}
+.brisingo :where(p,li){text-wrap:pretty}
+.brisingo :where(code,pre){font-family:var(--brisingo-font-code);font-size:.84em;word-spacing:0}
+.br-muted{color:var(--brisingo-muted)}
+/* A picture with a light and a dark version: <img class="br-on-light" …><img class="br-on-dark" …>. Only the one for the theme of the page shows. Don’t use it inside a block with its own data-theme. */
+[data-theme="dark"] .br-on-light,:root:not([data-theme="dark"]) .br-on-dark,[data-theme="light"] .br-on-dark{display:none}
+/* Code and commands: <pre class="br-code">npm install …</pre> */
+.br-code{overflow-x:auto;padding:18px 22px;border-radius:var(--brisingo-radius-md);background:var(--brisingo-raised);color:var(--brisingo-ink);font:400 16px/1.7 var(--brisingo-font-code);word-spacing:0}
+/* An error: the warning sign, the word "Error", what happened and what to do. The sign and the word keep it apart from the orange glow. */
+.br-error{display:grid;grid-template-columns:24px minmax(0,1fr);gap:10px;color:var(--brisingo-danger)}
+.br-error svg{width:24px;height:24px}

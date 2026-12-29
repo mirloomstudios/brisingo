@@ -1,0 +1,66 @@
+/* Shared parts of every Mirloom Studios brand: buttons, links, fields, header, footer and credit.
+   The shape is the same everywhere. Colour and typeface come from the brand.
+
+   Load this first, then the tokens and components of the brand. Each brand sets these names in its components file:
+   --m-canvas --m-surface --m-raised --m-ink --m-muted --m-line --m-control-line --m-accent --m-on-accent --m-accent-hover
+   --m-focus --m-danger --m-font-ui --m-logo-height and, if the header isn't the page colour, --m-header-ground. */
+:root{--m-radius-sm:8px;--m-radius-md:12px;--m-radius-lg:16px;--m-radius-round:99px;--m-width:1160px}
+.m-wrap{box-sizing:border-box;width:min(var(--m-width),100% - 40px);margin-inline:auto}
+:where(a,button,input,textarea,select,summary,[tabindex]):focus-visible{outline:3px solid var(--m-focus);outline-offset:3px}
+.m-skip{position:absolute;left:20px;top:-80px;z-index:20;padding:12px 20px;border-radius:var(--m-radius-sm);background:var(--m-ink);color:var(--m-canvas);font:600 17px/1.2 var(--m-font-ui);text-decoration:none}
+.m-skip:focus{top:12px}
+
+/* Button: one primary button per group. The rest are secondary. */
+.m-button{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:10px 22px;border:1.5px solid var(--m-control-line);border-radius:var(--m-radius-sm);background:transparent;color:var(--m-ink);font:600 17px/1.2 var(--m-font-ui);text-align:center;text-decoration:none;cursor:pointer;transition:background-color .16s,border-color .16s}
+.m-button:hover{background:var(--m-raised);border-color:var(--m-accent)}
+.m-button.primary{background:var(--m-accent);border-color:var(--m-accent);color:var(--m-on-accent)}
+.m-button.primary:hover{background:var(--m-accent-hover);border-color:var(--m-accent-hover)}
+.m-button.small{min-height:44px;padding:8px 18px}
+.m-button:disabled{background:var(--m-raised);border-color:transparent;color:var(--m-muted);cursor:not-allowed}
+/* Icon button: search, menu, light and dark. */
+.m-icon{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;flex:none;width:44px;height:44px;padding:0;border:0;border-radius:var(--m-radius-sm);background:none;color:var(--m-ink);cursor:pointer}
+.m-header .m-icon:last-child{margin-right:-11px}
+.m-icon:hover{background:var(--m-raised)}
+.m-icon svg,.m-search svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+/* Link inside text */
+.m-link{color:var(--m-accent);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.2em}
+.m-link:hover{text-decoration-thickness:3px}
+
+/* Field: add "error" to show a mistake, and say what to do in <small>. */
+.m-field{display:grid;gap:8px;max-width:440px;font:400 17px/1.4 var(--m-font-ui);color:var(--m-ink)}
+.m-field label{font-weight:600}
+.m-field :is(input,textarea,select){box-sizing:border-box;width:100%;min-height:48px;padding:10px 14px;border:1.5px solid var(--m-control-line);border-radius:var(--m-radius-sm);background:var(--m-surface);color:var(--m-ink);font:400 17px/1.4 var(--m-font-ui)}
+.m-field small{font-size:15px;line-height:1.45;color:var(--m-muted)}
+.m-field.error :is(input,textarea,select){border:2px solid var(--m-danger)}.m-field.error small{color:var(--m-danger)}
+
+/* Header: logo, menu right after it, then search, language and the round light and dark button on the right.
+   <header class="m-header"><div class="m-wrap"><a class="m-logo">..</a><nav>..</nav><button class="m-icon">..</button></div></header> */
+.m-header{background:var(--m-header-ground,var(--m-canvas));border-bottom:1px solid var(--m-line);color:var(--m-ink);font:400 17px/1.4 var(--m-font-ui)}
+.m-header.sticky{position:sticky;top:0;z-index:5}
+.m-header .m-wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 32px;min-height:76px;padding-block:8px}
+.m-logo{display:block;flex:none}.m-logo svg{display:block;width:auto;height:var(--m-logo-height,40px)}
+.m-header nav{display:flex;flex-wrap:wrap;flex:1;gap:0 24px}
+.m-header :is(nav a,.plain){display:inline-flex;align-items:center;flex:none;min-height:44px;color:var(--m-muted);text-decoration:none}
+.m-header :is(nav a:hover,nav a[aria-current],.plain:hover){color:var(--m-ink);text-decoration:underline;text-decoration-color:var(--m-accent);text-decoration-thickness:2px;text-underline-offset:.35em}
+.m-search{position:relative;flex:0 1 210px;color:var(--m-muted)}
+.m-search svg{position:absolute;left:12px;top:11px;pointer-events:none}
+.m-search input{box-sizing:border-box;width:100%;height:44px;padding:8px 12px 8px 42px;border:1.5px solid var(--m-control-line);border-radius:var(--m-radius-sm);background:var(--m-surface);color:var(--m-ink);font:400 17px/1.3 var(--m-font-ui)}
+.m-search input::placeholder{color:var(--m-muted);opacity:1}
+.m-header .phone{display:none}
+@media(max-width:900px){.m-header .m-wrap{gap:0 8px}.m-logo{margin-right:auto}.m-header nav{order:3;flex:1 0 100%}.m-header .plain{padding:0 8px}}
+/* A long menu, such as in a style overview, scrolls sideways instead of wrapping. */
+.m-header nav.long{flex-wrap:nowrap;overflow-x:auto}
+@media(max-width:520px){.m-header .phone{display:inline-flex}.m-header .m-search{display:none}.m-header .m-logo svg{height:calc(var(--m-logo-height,40px)*.82)}.m-header .m-wrap{gap:0 2px}.m-header nav{gap:0 18px;font-size:16px}}
+@media(max-width:360px){.m-header .m-logo svg{height:calc(var(--m-logo-height,40px)*.7)}.m-header .m-wrap{gap:0}.m-header .m-icon{width:38px}.m-header .plain{padding:0 6px}.m-header nav{gap:0 13px}}
+
+/* Footer: links first, then the credit and the year. */
+.m-footer{border-top:1px solid var(--m-line);background:var(--m-header-ground,var(--m-canvas));color:var(--m-muted);font:400 16px/1.5 var(--m-font-ui)}
+.m-footer .m-wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 40px;padding-block:32px}
+.m-footer nav{display:flex;flex-wrap:wrap;gap:0 24px}
+.m-footer nav a{display:inline-flex;align-items:center;min-height:44px;color:var(--m-ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
+.m-footer nav a:hover{text-decoration-thickness:2px}
+/* Credit: the only place where a product shows the woven M. Use the drawing from shared/icons/mirloom-credit.svg. */
+.m-credit{display:inline-flex;align-items:center;gap:10px;color:inherit;font:400 16px/1.4 var(--m-font-ui);text-decoration:none}
+.m-credit svg{flex:none;width:auto;height:24px}.m-credit .g{fill:#8C5A12}.m-credit .s{fill:#4E7664}
+[data-theme=dark] .m-credit .g{fill:#C8A878}[data-theme=dark] .m-credit .s{fill:#9DBBAC}[data-theme=light] .m-credit .g{fill:#8C5A12}[data-theme=light] .m-credit .s{fill:#4E7664}
+@media(prefers-reduced-motion:reduce){.m-button{transition:none}}
