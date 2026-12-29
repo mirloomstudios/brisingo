@@ -106,7 +106,36 @@ State circles: `fill="none"`, `stroke="currentColor"`, stroke `stroke.main`; rad
 
 ### Dutch version
 
-`<name>_nl.svg` next to `<name>.svg`, with the same width, height, viewBox, structure and colours. Translate only the text, including `<title>` and `<desc>`, with the terms the project file prescribes. After a change in one file, make it in the other too. **(checked)** A shape that only moved to make room for a longer word is a warning, and so is another number in a label.
+Draw only the English figure. Its Dutch words go in `<name>.nl.json` next to it, and the tool makes `<name>_nl.svg` from the two:
+
+```
+npx brisingo translate-figures --words <name>    make or complete the list: every label still without Dutch is ""
+npx brisingo translate-figures <name>            write <name>_nl.svg; run it after every change in the figure or the words
+```
+
+```json
+{
+  "title": "Het experiment van Stern en Gerlach",
+  "desc": "Wat de figuur toont.",
+  "text": {
+    "magnet": "magneet",
+    "future": { "text": "toekomst", "y": 72 },
+    "light is a wave": null,
+    "state#2": "toestand"
+  }
+}
+```
+
+- An object gives attributes this language needs otherwise: `x`, `y`, `text-anchor`. Use it when a longer word does not fit.
+- `null` leaves a label out, for a text that needs fewer lines.
+- `"state#2"` is only the second label "state"; `"state"` counts for the others.
+- A label with a `<tspan>` is written with its tags, on both sides.
+- A label without a word (`x`, `0.5`, `N`) needs no entry, unless Dutch writes it otherwise (`"0.5": "0,5"`).
+- Never edit a made `_nl.svg`. Move and rename the three files together.
+
+The checker reports missing words, words without a label and an `_nl.svg` that is out of date. **(checked)**
+
+An older figure without a list of words has an `_nl.svg` drawn by hand: `--words <name>` takes its words over. Until then: the same width, height, viewBox, structure and colours. Translate only the text, including `<title>` and `<desc>`, with the terms the project file prescribes. After a change in one file, make it in the other too. **(checked)** A shape that only moved to make room for a longer word is a warning, and so is another number in a label.
 
 ## Rules: animated SVG
 
@@ -176,7 +205,7 @@ Look at every row, light and dark. Check: labels on shapes or on each other, tex
 
 ## Deliver
 
-1. Publish: move a draft from `{{paths.figureDrafts}}/` into `{{paths.figures}}/` (or `{{paths.scenes}}/`).
+1. Publish: move a draft from `{{paths.figureDrafts}}/` into `{{paths.figures}}/` (or `{{paths.scenes}}/`), with its `.nl.json` and `_nl.svg`.
 2. Embed in the English and the Dutch lesson inside `<figure>` (a dark-mode filter only applies there; without one, use the two files of `site-figures`). The Dutch lesson points at the `_nl` file. **(checked)**
 
 ```html
@@ -195,5 +224,5 @@ Look at every row, light and dark. Check: labels on shapes or on each other, tex
 - [ ] Transparent background, no pure black or white, structure in `currentColor`
 - [ ] Colours from the tokens, chosen by meaning
 - [ ] Arrowheads are polygons with the tip on the target
-- [ ] `_nl` partner with identical geometry (scenes: `nl` strings)
+- [ ] Dutch words in `<name>.nl.json`, `_nl.svg` made with `translate-figures` (scenes: `nl` strings)
 - [ ] Sheets looked at in light and dark, `npx brisingo check-figures` 0 errors

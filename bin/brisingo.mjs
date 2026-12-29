@@ -12,6 +12,7 @@ const NODE = {
   'check-figures': 'figure/check.mjs',
   'render-figures': 'figure/render-svg.mjs',
   'site-figures': 'figure/site-figures.mjs',
+  'translate-figures': 'figure/translate.mjs',
   'render-scenes': 'figure/render-scenes.mjs',
   'video-scenes': 'figure/video-scenes.mjs',
   'render-sims': 'sim/sheets.mjs',
@@ -39,6 +40,7 @@ Labs
   style try [name ...]                        one picture to judge a style by: figures, slides and a sim; or styles side by side
   check-figures [file ...]                    the rules of figures, sims and the pages that show them
   render-figures [name ...]                   SVG figure sheets, finds text that is cut off or on a line
+  translate-figures [--words] [name ...]      make <name>_nl.svg from the figure and its list of words; --words makes that list
   site-figures [--check]                      write each figure for the site, light and dark, with the font inside
   render-scenes [name ...]                    scene sheets
   video-scenes                                generate site scenes from video scenes
