@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="220" viewBox="0 0 720 220" color="#3a3a3a" role="img" aria-labelledby="frag-arrows-title frag-arrows-desc">
+  <!-- Fragment sheet: states and arrowheads. Copy a block between BEGIN and END, then move it.
+       Arrowhead rule (tokens arrow.length 8, arrow.halfWidth 4):
+         tip T on the target boundary, unit direction u at the tip,
+         base centre B = T - 8u, base vertices B +/- 4(-uy, ux).
+         The stroke ends at B, never at T.
+       State radii (tokens stateRadius): 32 two-state, 26 many states, 20 compact.
+       State label: font-size 20 (r 32) or 16 (r 20), y = cy + 6 (r 32) or cy + 5 (r 20). -->
+  <title id="frag-arrows-title">Fragment: states and arrowheads</title>
+  <desc id="frag-arrows-desc">Four arrow patterns used in state diagrams: a straight arrow between two states, a free arrow at an angle, a curved arc between two states and a self-loop on one state. Every arrowhead is a triangle whose tip touches the target.</desc>
+
+  <!-- Centred on the 720 px canvas; the coordinates below count from this group. -->
+  <g transform="translate(60 0)">
+
+  <text x="300" y="26" font-family="Inter, sans-serif" font-size="16" font-weight="600" fill="currentColor" text-anchor="middle">Fragment: states and arrowheads</text>
+
+  <!-- BEGIN straight-arrow: states r=20 at cx 40 and 120, cy 100; tip at 120 - 20 = 100 -->
+  <circle cx="40" cy="100" r="20" fill="none" stroke="currentColor" stroke-width="2"/>
+  <text x="40" y="105" font-family="Inter, sans-serif" font-size="16" font-weight="600" fill="currentColor" text-anchor="middle">A</text>
+  <circle cx="120" cy="100" r="20" fill="none" stroke="currentColor" stroke-width="2"/>
+  <text x="120" y="105" font-family="Inter, sans-serif" font-size="16" font-weight="600" fill="currentColor" text-anchor="middle">B</text>
+  <line x1="60" y1="100" x2="92" y2="100" stroke="#0d7377" stroke-width="2"/>
+  <polygon points="100,100 92,96 92,104" fill="#0d7377"/>
+  <!-- END straight-arrow -->
+
+  <!-- BEGIN angled-arrow: from (170,150) to tip T (270,80); u = (0.8192, -0.5735);
+       B = (263.45, 84.59); vertices B +/- (2.29, 3.28) -->
+  <line x1="170" y1="150" x2="263.45" y2="84.59" stroke="#0d7377" stroke-width="2"/>
+  <polygon points="270,80 265.74,87.86 261.15,81.31" fill="#0d7377"/>
+  <!-- END angled-arrow -->
+
+  <!-- BEGIN curved-arrow: states r=20 at (330,110) and (430,110).
+       Start on A at -45 deg (344.1,95.9); tip T on B at -135 deg (415.9,95.9).
+       u = direction from the last control point (400,65) to T = (0.4575, 0.8892);
+       path ends at B = T - 8u = (412.24, 88.79); vertices B +/- (-3.56, 1.83) -->
+  <circle cx="330" cy="110" r="20" fill="none" stroke="currentColor" stroke-width="2"/>
+  <text x="330" y="115" font-family="Inter, sans-serif" font-size="16" font-weight="600" fill="currentColor" text-anchor="middle">A</text>
+  <circle cx="430" cy="110" r="20" fill="none" stroke="currentColor" stroke-width="2"/>
+  <text x="430" y="115" font-family="Inter, sans-serif" font-size="16" font-weight="600" fill="currentColor" text-anchor="middle">B</text>
+  <path d="M344.1,95.9 C360,65 400,65 412.24,88.79" fill="none" stroke="#0d7377" stroke-width="2"/>
+  <polygon points="415.9,95.9 408.68,90.62 415.8,86.96" fill="#0d7377"/>
+  <!-- END curved-arrow -->
+
+  <!-- BEGIN self-loop: state r=32 at (530,130); tip (546,102) is on the circle (16, -28 from centre) -->
+  <circle cx="530" cy="130" r="32" fill="none" stroke="currentColor" stroke-width="2"/>
+  <text x="530" y="136" font-family="Inter, sans-serif" font-size="20" font-weight="600" fill="currentColor" text-anchor="middle">H</text>
+  <path d="M514,102 C514,68 546,68 546,94" fill="none" stroke="#0d7377" stroke-width="2"/>
+  <polygon points="542,94 550,94 546,102" fill="#0d7377"/>
+  <!-- END self-loop -->
+
+  <g font-family="Inter, sans-serif" font-size="12" fill="currentColor" opacity="0.6" text-anchor="middle">
+    <text x="80" y="200">straight</text>
+    <text x="220" y="200">angled</text>
+    <text x="380" y="200">curved</text>
+    <text x="530" y="200">self-loop</text>
+  </g>
+  </g>
+</svg>

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>video lab player</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/katex/katex.min.css">
+<style>
+  @font-face {
+    font-family: 'Inter Variable';
+    font-weight: 100 900;
+    src: url('/font.woff2') format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+  html, body { margin: 0; background: var(--page); }
+  #stage {
+    position: relative; width: 1280px; height: 720px; overflow: hidden;
+    background: var(--page); color: var(--ink);
+    font-family: var(--font);
+  }
+  #stage svg { position: absolute; inset: 0; }
+  .t { font-family: var(--font); }
+  .hl { position: absolute; inset: 0; pointer-events: none; }
+  .eq { position: absolute; transform: translate(-50%, -50%); white-space: nowrap; color: var(--ink); }
+  #cap {
+    position: absolute; left: 110px; right: 110px; bottom: 30px; text-align: center;
+    font-size: 27px; line-height: 1.32; font-weight: 500; text-wrap: balance; opacity: 0;
+  }
+  #cap sub { line-height: 0; font-size: 0.7em; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <svg id="svg" viewBox="0 0 1280 720" width="1280" height="720"></svg>
+  <div id="html"></div>
+  <div id="cap"></div>
+</div>
+<script src="/katex/katex.min.js"></script>
+<script src="/core/engine.js"></script>
+<script src="/core/kit.js"></script>
+<script src="/player/player.js"></script>
+<script>
+  // player.html?video=<folder name>; scripts are written synchronously so they run in order.
+  // build.mjs serves these URLs from the folders in labs.config.json.
+  const v = new URLSearchParams(location.search).get('video');
+  if (!/^[a-z0-9-]+$/.test(v || '')) throw new Error('player.html needs ?video=<name>');
+  document.write('<script src="/video/' + v + '/scenes.js"><\/script>');
+</script>
+</body>
+</html>

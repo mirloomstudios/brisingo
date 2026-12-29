@@ -1,0 +1,83 @@
+# Changelog
+
+## Unreleased
+
+- The package moves to npm as `brisingo`, and installing it needs no login. A project that used `@mirloomstudios/brisingo` from GitHub Packages runs `npm install --save-dev brisingo`, and drops the `@mirloomstudios` line in `.npmrc` and the registry login in CI.
+- `doctor`, `update` and `sync-assets` no longer call the visual core outdated when only its line endings differ, as in a Git checkout on Windows.
+
+## 0.9.0
+
+The package is now called **Brisingo**. It was visual-labs. What it makes stays the same. The version numbers start again with the new name: 0.9.0 comes after visual-labs 2.0.0.
+
+**Changed**
+
+- The package is `@mirloomstudios/brisingo`, the command is `brisingo` and the folder is `node_modules/brisingo`. The old command is gone.
+- The markers of the block in `AGENTS.md` and the headers of the managed files have the new name.
+- `labs.config.json`, `LABS_CONFIG`, the `labs/` folder and the file names of the instructions stay the same.
+
+**New**
+
+- Three ready-made styles, `harbour`, `plum` and `sand`: `brisingo style list`, `style use <name>` and `init --style <name>`. See [styles/](styles/README.md).
+- `brisingo style check` measures contrast, finds colours that look alike (also to people who are colour-blind) and names missing parts.
+- `brisingo style try` makes one picture to judge a style by, or puts styles side by side. `style use` also takes a folder with a style of your own.
+- One guide for making a style, for people and agents: `style.instructions.md`. It replaces "First use: set up the look" in `labs.instructions.md`.
+- The sheets name a mistake once, with how often it came back, and `render-scenes` says in which scene it is.
+- Video: a scene that keeps something of its own in `S.lines`, `S.title` or `S.start` no longer loses its captions, title or timing. The build no longer prints a 404 for the page icon. A caption of two lines breaks in the middle.
+- A wrong name, a missing browser or voice model, or the wrong folder gives one clear line instead of a stack trace.
+- The starters `axes` and `states-and-arrows` are as wide as the page column, so the figure check accepts them.
+- Text on a filled shape (`paper`) can be read on dark pages: its dark value is now dark. A project with its own tokens has to change `colorsDark.paper` itself; `style check` warns about it.
+- `style check` also warns about pale secondary text, text below 12 px, a pure white or black page and a meaning that is too long.
+- Scenes, slides and videos follow `opacity.secondaryText` when the tokens have a `shape`. The style sample shows letters that are easy to mix up.
+- The tokens can say what each colour means (`meaning`) and set corners, line widths and the title card (`shape`).
+- Any font: `paths.font` with its name in `font.family`.
+- Real dark colours for figures and scenes: leave `page.darkFilter` out of the tokens. `brisingo site-figures` writes the light and dark files for the site.
+- A figure, sim, video or deck from a template gets the project's colours, font and line widths, not only its accent. The figure templates have no text below 12 px.
+
+**Licence**
+
+- The code has the Mozilla Public License 2.0; it was MIT. Templates and styles are free to use for anything (`LICENSE-TEMPLATES`).
+
+A project that does nothing keeps its look.
+
+**Moving from visual-labs 2.0**
+
+1. `npm uninstall visual-labs`, then `npm install --save-dev brisingo@npm:@mirloomstudios/brisingo@0.9.0`.
+2. `npx brisingo update` renames the block in `AGENTS.md` and the managed files. It keeps files you edited, and lists them.
+3. `git grep visual-labs` finds the rest: npm scripts, the `$schema` line in `labs.config.json`, imports, CI and your own notes.
+4. `npx brisingo doctor`.
+
+## visual-labs 2.0.0
+
+Simulations and slide decks run in JavaScript only. Python stays for the voices and contact sheets of videos.
+
+**Removed**
+
+- Python decks (`deck.py`, `visuals.py`), their live code cells and the Pyodide download.
+- Python simulations (`.py` files in `paths.sims`).
+- `py.mjs`, `labs_config.py` and the Python package `playwright`.
+
+**Changed**
+
+- `slides` stops with a message on a `deck.py`. `check-figures` warns about `.py` simulations.
+- `labs/slide/vendor/` is no longer used: delete it if it is there.
+
+**Moving from 1.x**
+
+Convert while you are still on 1.8, which runs both kinds, so you can compare.
+
+1. Build the old deck with `npx visual-labs slides <deck> --sheets` and keep a copy of its sheets.
+2. Simulations: `npx visual-labs template use sim <name>`, then move the physics of `run(params)` to `compute`, the sliders and lists of the lesson to `params`, and the drawing to `setup` and `draw`. Record the old answers first and compare them in a test. Format: `sim-lab.instructions.md`.
+3. Decks: `npx visual-labs template use deck <name>`. The slides keep their fields (`title`, `scene`, `caption`, `steps`, `notes`) in `deck.mjs`. A drawing becomes a scene, a `kit.live` slide or a code cell becomes a simulation. Format: `slide-lab.instructions.md`.
+4. On the website, draw a simulation with `Sim.mount` instead of loading Pyodide.
+5. Delete the `.py` files, install 2.0.0 and run `npx visual-labs update`, then `npx visual-labs setup`.
+
+## 1.8.0
+
+- Decks in JavaScript: `deck.mjs`, with scenes, simulations that play step by step, and site figures.
+- `slides --sheets` reports mistakes: errors, cut-off or overlapping text, small text, other colours, requests to the internet.
+- A slider can write its own value (`format`), `Kit.arrow`, and icons on summary cards.
+
+## 1.7.0
+
+- Simulations in JavaScript: the runner `visual-core/sim.js`, a template, `render-sims` and checks.
+- Dark colours in the tokens (`colorsDark`), and the first automated tests.

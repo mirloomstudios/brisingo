@@ -1,0 +1,75 @@
+{
+  "$comment": "The project's look, read by every Brisingo tool (figures, scenes, sims, videos, decks). Change values and add colours; keep every key. What each colour means is in visual-language.project.instructions.md; npx brisingo style shows the result.",
+  "ink": "#3a3a3a",
+  "colors": {
+    "ink": "#3a3a3a",
+    "accent": "#0d7377",
+    "warm": "#d97706",
+    "cool": "#2563eb",
+    "green": "#16a34a",
+    "cyan": "#0891b2",
+    "rose": "#e11d48",
+    "paper": "#f5f5f5"
+  },
+  "colorsDark": {
+    "ink": "#e6e6e4",
+    "accent": "#3ab0b5",
+    "warm": "#f0a23c",
+    "cool": "#6b9bff",
+    "green": "#4cc47a",
+    "cyan": "#3fc1de",
+    "rose": "#ff6f8b",
+    "paper": "#1a1a1e"
+  },
+  "opacity": {
+    "secondaryText": 0.6,
+    "guide": 0.25,
+    "boxStroke": 0.25,
+    "boxFill": 0.04,
+    "accentFill": 0.06
+  },
+  "font": {
+    "family": "Inter, sans-serif",
+    "size": {
+      "title": [16, 18],
+      "panelTitle": 14,
+      "label": [11, 14],
+      "secondary": [10, 11]
+    }
+  },
+  "stroke": {
+    "main": 2,
+    "thin": 1.5,
+    "guide": 1,
+    "beam": 0.5
+  },
+  "arrow": {
+    "length": 8,
+    "halfWidth": 4
+  },
+  "stateRadius": {
+    "twoState": 32,
+    "many": 26,
+    "compact": 20
+  },
+  "dash": {
+    "guide": "4 4"
+  },
+  "motion": {
+    "$comment": "Animated SVG rules, enforced by npx brisingo check-figures. Every animation duration must be in durationsSeconds; the least common multiple of all durations in one file (the full loop) must not exceed maxLoopSeconds.",
+    "durationsSeconds": [1, 1.5, 2, 3, 4, 6, 8, 12],
+    "maxLoopSeconds": 12,
+    "timing": ["linear", "step-end", "step-start", "steps()", "ease-in-out"],
+    "maxAnimatedBytes": 40960
+  },
+  "figure": {
+    "$comment": "Canvas of every static and animated SVG: width and viewBox width equal the page column, so 1 SVG px is 1 page px. Paths under figures/ listed in except are not checked. Remove the key to switch the rule off.",
+    "width": 720,
+    "except": []
+  },
+  "page": {
+    "lightBackground": "#fafaf7",
+    "darkBackground": "#1a1a1e",
+    "darkFilter": "invert(1) hue-rotate(180deg)"
+  }
+}

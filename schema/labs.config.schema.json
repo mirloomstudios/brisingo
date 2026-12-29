@@ -1,0 +1,59 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Brisingo project configuration (labs.config.json)",
+  "type": "object",
+  "required": ["configVersion", "paths"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "configVersion": { "const": 1 },
+    "brand": { "type": "string", "description": "Name in video and deck footers and on title cards." },
+    "tagline": { "type": "string", "description": "Optional line under the title on a video title card (the default subtitle of Kit.title)." },
+    "video": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Project voice for videos; a narration.json can override voice and rate. Choose with npx brisingo voices.",
+      "properties": {
+        "voice": { "type": "string", "description": "kokoro:<id> (offline, publishable), <name>Neural (edge-tts, drafts only) or a Windows SAPI voice name.", "examples": ["kokoro:bm_george", "kokoro:af_heart"] },
+        "rate": { "type": "string", "pattern": "^[+-]?\\d+%$", "examples": ["-5%", "+0%"] },
+        "lang": { "type": "string", "description": "Kokoro language code.", "examples": ["en-gb", "en-us"] }
+      }
+    },
+    "agent": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "root": { "type": "string", "description": "Folder with AGENTS.md and .github/, relative to this file.", "default": "." },
+        "instructions": { "type": "string", "description": "Instruction folder, relative to agent.root.", "default": ".github/instructions" }
+      }
+    },
+    "paths": {
+      "type": "object",
+      "description": "Every path is relative to the folder that holds labs.config.json.",
+      "additionalProperties": false,
+      "required": ["work", "tokens", "figures", "scenes", "videoScenesOut", "sims", "videos", "decks", "figureDrafts"],
+      "properties": {
+        "work": { "type": "string", "description": "Venv, downloads, caches, outputs (gitignored) and lab content." },
+        "tokens": { "type": "string", "description": "visual-tokens.json: palette, opacities, font, sizes, motion." },
+        "font": { "type": "string", "description": "The font as .woff2; default: the Inter shipped with the package. font.family in the tokens names it." },
+        "visualCore": { "type": "string", "description": "Folder the site serves engine.js and kit.js from (kept in sync by sync-assets); default: the package copy." },
+        "figures": { "type": "string" },
+        "siteFigures": { "type": "string", "description": "Where site-figures writes each figure for the site, light and dark; default: the figures folder with -site behind it." },
+        "scenes": { "type": "string" },
+        "videoScenesOut": { "type": "string", "description": "Generated site scenes from video scenes (gitignore it)." },
+        "sims": { "type": "string" },
+        "videos": { "type": "string" },
+        "decks": { "type": "string" },
+        "figureDrafts": { "type": "string" },
+        "templates": { "type": "string", "description": "The project's own templates (figure/, video/, deck/), made with 'brisingo template'; default: <work>/templates." },
+        "figureBaseline": { "type": "string" },
+        "videoScenes": { "type": "string" },
+        "lessons": {
+          "type": "object",
+          "description": "Lesson folder per language code; the sim lab takes its cases from the embeds there.",
+          "additionalProperties": { "type": "string" }
+        }
+      }
+    }
+  }
+}

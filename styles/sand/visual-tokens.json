@@ -1,0 +1,90 @@
+{
+  "$comment": "A Brisingo style: the look of every figure, scene, sim, video and deck. Change it freely; npx brisingo style check tests the rules, npx brisingo style shows the result.",
+  "style": {
+    "name": "sand",
+    "about": "Quiet, like a textbook: rust and blue on sand, the serif STIX Two, thin lines, a frame around the title."
+  },
+  "ink": "#33291b",
+  "colors": {
+    "ink": "#33291b",
+    "accent": "#8f350a",
+    "warm": "#8c6600",
+    "cool": "#2a62a4",
+    "green": "#2f6b4a",
+    "rose": "#c0325c",
+    "paper": "#faf7ef"
+  },
+  "colorsDark": {
+    "ink": "#f5efe2",
+    "accent": "#f0986a",
+    "warm": "#ffdc5e",
+    "cool": "#9dbdf5",
+    "green": "#bfe39a",
+    "rose": "#e58fae",
+    "paper": "#29231a"
+  },
+  "meaning": {
+    "ink": "text, axes and structure",
+    "accent": "the one thing to look at",
+    "warm": "the second thing, set against cool: hot, high, positive, after",
+    "cool": "the partner of warm: cold, low, negative, before",
+    "green": "allowed, gained or stable",
+    "rose": "forbidden, lost or a mistake",
+    "paper": "text on a filled shape"
+  },
+  "opacity": {
+    "secondaryText": 0.75,
+    "guide": 0.3,
+    "boxStroke": 0.3,
+    "boxFill": 0.04,
+    "accentFill": 0.1
+  },
+  "font": {
+    "family": "STIX Two Text, Georgia, serif",
+    "size": {
+      "title": [16, 18],
+      "panelTitle": 15,
+      "label": [12, 14],
+      "secondary": 12
+    }
+  },
+  "shape": {
+    "corner": 2,
+    "line": 0.75,
+    "title": "frame"
+  },
+  "stroke": {
+    "main": 1.5,
+    "thin": 1.25,
+    "guide": 0.75,
+    "beam": 0.5
+  },
+  "arrow": {
+    "length": 8,
+    "halfWidth": 4
+  },
+  "stateRadius": {
+    "twoState": 32,
+    "many": 26,
+    "compact": 20
+  },
+  "dash": {
+    "guide": "4 4"
+  },
+  "motion": {
+    "$comment": "Animated SVG rules, enforced by npx brisingo check-figures. Every animation duration must be in durationsSeconds; the least common multiple of all durations in one file (the full loop) must not exceed maxLoopSeconds.",
+    "durationsSeconds": [1, 1.5, 2, 3, 4, 6, 8, 12],
+    "maxLoopSeconds": 12,
+    "timing": ["linear", "step-end", "step-start", "steps()", "ease-in-out"],
+    "maxAnimatedBytes": 40960
+  },
+  "figure": {
+    "$comment": "Canvas of every static and animated SVG: width and viewBox width equal the page column, so 1 SVG px is 1 page px. Paths under figures/ listed in except are not checked. Remove the key to switch the rule off.",
+    "width": 720,
+    "except": []
+  },
+  "page": {
+    "lightBackground": "#faf7ef",
+    "darkBackground": "#29231a"
+  }
+}

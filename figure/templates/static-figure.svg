@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="160" viewBox="0 0 720 160" color="#3a3a3a" role="img" aria-labelledby="TEMPLATE-title TEMPLATE-desc">
+  <!-- Copy this file, rename TEMPLATE everywhere to the figure name, then replace the content.
+       The canvas is the page column wide (720): spread the content over it, or centre narrower content. -->
+  <title id="TEMPLATE-title">Short title</title>
+  <desc id="TEMPLATE-desc">What a screen-reader user needs to know: the objects, how they relate, and the point of the figure.</desc>
+
+  <!-- Figure title (optional; the figcaption often does this job) -->
+  <text x="360" y="26" font-family="Inter, sans-serif" font-size="16" font-weight="600" fill="currentColor" text-anchor="middle">Figure title</text>
+
+  <!-- Structural shape: currentColor stroke, no fill -->
+  <circle cx="240" cy="88" r="26" fill="none" stroke="currentColor" stroke-width="2"/>
+  <text x="240" y="94" font-family="Inter, sans-serif" font-size="16" font-weight="600" fill="currentColor" text-anchor="middle">A</text>
+
+  <!-- Highlighted shape: accent stroke with a 6 % accent fill -->
+  <circle cx="480" cy="88" r="26" fill="#0d7377" fill-opacity="0.06" stroke="#0d7377" stroke-width="2"/>
+  <text x="480" y="94" font-family="Inter, sans-serif" font-size="16" font-weight="600" fill="#0d7377" text-anchor="middle">B</text>
+
+  <!-- Straight arrow A -> B: line stops 8 px short, polygon tip on B's edge (480 - 26 = 454) -->
+  <line x1="266" y1="88" x2="446" y2="88" stroke="#0d7377" stroke-width="2"/>
+  <polygon points="454,88 446,84 446,92" fill="#0d7377"/>
+  <text x="360" y="78" font-family="Inter, sans-serif" font-size="12" fill="currentColor" text-anchor="middle">label</text>
+
+  <!-- Secondary text -->
+  <text x="360" y="146" font-family="Inter, sans-serif" font-size="12" fill="currentColor" opacity="0.6" text-anchor="middle">Secondary note or subcaption</text>
+</svg>

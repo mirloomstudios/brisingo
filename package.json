@@ -1,0 +1,49 @@
+{
+  "name": "brisingo",
+  "version": "0.9.0",
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org/",
+    "access": "public"
+  },
+  "description": "Brisingo: video, slide, figure and sim labs: narrated explainer videos, slide decks, SVG figures, scenes and interactive simulations in one visual language, with the agent instructions to make them.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test \"tests/*.test.mjs\""
+  },
+  "license": "MPL-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mirloomstudios/brisingo.git"
+  },
+  "bin": {
+    "brisingo": "bin/brisingo.mjs"
+  },
+  "files": [
+    "agent/",
+    "assets/",
+    "bin/",
+    "figure/",
+    "schema/",
+    "sim/",
+    "slide/",
+    "styles/",
+    "video/",
+    "visual-core/",
+    "*.mjs",
+    "requirements.txt",
+    "CHANGELOG.md",
+    "LICENSE-TEMPLATES",
+    "THIRD-PARTY-NOTICES.txt"
+  ],
+  "engines": {
+    "node": ">=20.0"
+  },
+  "peerDependencies": {
+    "katex": ">=0.16.0",
+    "playwright-core": ">=1.40.0"
+  },
+  "devDependencies": {
+    "katex": "^0.16.0",
+    "playwright-core": "^1.65.1"
+  }
+}

@@ -1,0 +1,333 @@
+/* Slide lab theme: the shared look for reveal.js slides.
+   build.mjs inlines it together with the font, the corners and the --cop-* colour tokens from
+   the project's tokens (paths.tokens). Mirrors the video lab: paper background, bold Inter titles, a centred
+   caption; the brand, course and a teal progress track sit in the footer. Stage is 1280 x 720. */
+
+html,
+body,
+.reveal-viewport,
+.reveal {
+  background: var(--cop-paper-page);
+}
+
+.reveal,
+.reveal .slides {
+  font-family: var(--cop-font);
+  color: var(--cop-ink);
+}
+
+.reveal .slides {
+  text-align: left;
+}
+
+.reveal .slides > section {
+  box-sizing: border-box;
+  height: 720px;
+  padding: 34px 64px 0 64px;
+}
+
+/* Title with a short teal rule under it; the brand lives in the footer. */
+.reveal h2 {
+  font-family: inherit;
+  color: var(--cop-ink);
+  font-size: 44px;
+  font-weight: 700;
+  line-height: 1.1;
+  margin: 0;
+}
+
+.cop-head::after {
+  content: '';
+  display: block;
+  width: 56px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--cop-accent);
+  margin: 12px 0 16px 0;
+}
+
+/* Footer: brand, course, slide number and mouse arrows, over a progress track. */
+.cop-foot {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 44px;
+  box-sizing: border-box;
+  padding: 0 40px 0 64px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 17px;
+  color: color-mix(in srgb, var(--cop-ink) 60%, transparent);
+}
+
+.cop-track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 3px;
+  background: color-mix(in srgb, var(--cop-ink) 8%, transparent);
+}
+
+.cop-track span {
+  display: block;
+  height: 100%;
+  background: var(--cop-accent);
+}
+
+.cop-brand {
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  color: var(--cop-accent);
+}
+
+.cop-course::before {
+  content: '|';
+  margin-right: 14px;
+  color: color-mix(in srgb, var(--cop-ink) 25%, transparent);
+}
+
+.cop-num {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+
+.cop-nav {
+  font: inherit;
+  font-size: 26px;
+  line-height: 1;
+  width: 32px;
+  height: 32px;
+  padding: 0 0 3px 0;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--cop-accent);
+  cursor: pointer;
+}
+
+.cop-nav:hover {
+  background: color-mix(in srgb, var(--cop-accent) 10%, transparent);
+}
+
+.reveal strong {
+  color: var(--cop-accent);
+  font-weight: 700;
+}
+
+/* Caption at the bottom of the slide, as in the videos, just above the footer. */
+.cop-caption {
+  position: absolute;
+  left: 110px;
+  right: 110px;
+  bottom: 62px;
+  margin: 0;
+  font-size: 27px;
+  line-height: 1.32;
+  font-weight: 500;
+  text-align: center;
+}
+
+/* A list caption shows one line per step (see present.js). */
+.cop-caption[data-step] {
+  transition: opacity 0.25s ease;
+}
+
+.cop-caption[data-step]:not(.on) {
+  opacity: 0;
+}
+
+/* Scene slides: a visual-core scene on the full 1280 x 720 video frame, 24 px higher so its content area
+   (y 150 to 610 in the videos) falls between the slide title and a two-line caption. */
+.cop-scene {
+  position: absolute;
+  left: 0;
+  top: -24px;
+  width: 1280px;
+  height: 720px;
+  pointer-events: none;
+}
+
+.cop-scene svg {
+  position: absolute;
+  inset: 0;
+}
+
+.cop-scene .t {
+  font-family: var(--cop-font);
+}
+
+.cop-scene .hl {
+  position: absolute;
+  inset: 0;
+}
+
+.cop-scene .eq {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+  color: var(--cop-ink);
+  line-height: normal;
+}
+
+.cop-head,
+.cop-caption,
+.cop-foot {
+  z-index: 1;
+}
+
+.cop-head {
+  position: relative;
+}
+
+/* Controls: Inter, accent thumb and active state, light boxes like the summary cards. */
+.cop-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+  margin-top: 8px;
+  font-family: var(--cop-font);
+  font-size: 20px;
+  color: var(--cop-ink);
+}
+
+.cop-controls button {
+  font: inherit;
+  color: inherit;
+  height: 42px;
+  padding: 0 18px;
+  border-radius: calc(var(--cop-corner) * 4 / 7);
+  border: 2px solid color-mix(in srgb, var(--cop-ink) 25%, transparent);
+  background: color-mix(in srgb, var(--cop-ink) 4%, transparent);
+  cursor: pointer;
+}
+
+.cop-controls button:hover {
+  border-color: var(--cop-accent);
+}
+
+.cop-controls button.on {
+  border-color: var(--cop-accent);
+  background: color-mix(in srgb, var(--cop-accent) 12%, transparent);
+  color: var(--cop-accent);
+  font-weight: 600;
+}
+
+.cop-choice {
+  display: flex;
+  gap: 8px;
+}
+
+.cop-play {
+  width: 54px;
+  padding: 0 !important;
+  color: var(--cop-accent) !important;
+  font-size: 18px !important;
+}
+
+.cop-slider {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.cop-readout {
+  min-width: 70px;
+  font-weight: 600;
+  color: var(--cop-accent);
+}
+
+.cop-slider input[type='range'] {
+  appearance: none;
+  -webkit-appearance: none;
+  height: 6px;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--cop-ink) 15%, transparent);
+  accent-color: var(--cop-accent);
+  cursor: pointer;
+}
+
+.cop-slider input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--cop-accent);
+  border: 0;
+}
+
+.cop-slider input[type='range']::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--cop-accent);
+  border: 0;
+}
+
+/* Motion. Durations come from visual-tokens.json motion.durationsSeconds. */
+@keyframes cop-jig {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(2px, -4px); }
+  50% { transform: translate(-2px, 3px); }
+  75% { transform: translate(3px, 2px); }
+}
+
+@keyframes cop-orbit {
+  to { transform: rotate(360deg); }
+}
+
+.cop-jig {
+  animation: cop-jig 2s ease-in-out infinite;
+}
+
+.cop-orbit {
+  animation: cop-orbit 8s linear infinite;
+  transform-box: view-box;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cop-jig,
+  .cop-orbit {
+    animation: none;
+  }
+}
+
+/* Sim slides: the drawing, a row with the readout when the sim has one, and the controls. */
+.cop-sim {
+  width: 1152px;
+  --vl-font: var(--cop-font);
+}
+
+.cop-stage {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.cop-readouts {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 28px;
+  height: 40px;
+  font-size: 18px;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.cop-readouts b {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.cop-sim .cop-readout {
+  min-width: 96px;
+  font-variant-numeric: tabular-nums;
+}
+
+.cop-figure {
+  margin: 10px auto 0 auto;
+}

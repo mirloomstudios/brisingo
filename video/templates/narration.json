@@ -1,0 +1,32 @@
+{
+  "title": "__TITLE__",
+  "scenes": [
+    {
+      "id": "title",
+      "title": "",
+      "lead": 1.0,
+      "lines": [
+        { "say": "Welcome. Today: __TITLE__." }
+      ]
+    },
+    {
+      "id": "steps",
+      "title": "Three steps",
+      "lines": [
+        { "say": "First, a clear question." },
+        { "say": "Then we build it up, one step at a time." },
+        { "say": "At the end, you can explain it yourself." }
+      ]
+    },
+    {
+      "id": "summary",
+      "title": "",
+      "lines": [
+        { "say": "Ask." },
+        { "say": "Build." },
+        { "say": "Explain." },
+        { "say": "That is the whole idea." }
+      ]
+    }
+  ]
+}

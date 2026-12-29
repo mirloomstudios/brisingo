@@ -1,0 +1,90 @@
+{
+  "$comment": "A Brisingo style: the look of every figure, scene, sim, video and deck. Change it freely; npx brisingo style check tests the rules, npx brisingo style shows the result.",
+  "style": {
+    "name": "plum",
+    "about": "Friendly and round: plum on soft pink, Atkinson Hyperlegible (made for easy reading), thick lines, a row of dots on the title."
+  },
+  "ink": "#34203a",
+  "colors": {
+    "ink": "#34203a",
+    "accent": "#9a2a83",
+    "warm": "#b5500c",
+    "cool": "#0f6fae",
+    "green": "#3d7a4c",
+    "rose": "#74202a",
+    "paper": "#fbf5fa"
+  },
+  "colorsDark": {
+    "ink": "#f5eaf4",
+    "accent": "#f29bdd",
+    "warm": "#e08e4e",
+    "cool": "#4f97d8",
+    "green": "#a6cd86",
+    "rose": "#ffc2bb",
+    "paper": "#281b2c"
+  },
+  "meaning": {
+    "ink": "text, axes and structure",
+    "accent": "the one thing to look at",
+    "warm": "the second thing, set against cool: hot, high, positive, after",
+    "cool": "the partner of warm: cold, low, negative, before",
+    "green": "allowed, gained or stable",
+    "rose": "forbidden, lost or a mistake",
+    "paper": "text on a filled shape"
+  },
+  "opacity": {
+    "secondaryText": 0.75,
+    "guide": 0.3,
+    "boxStroke": 0.3,
+    "boxFill": 0.04,
+    "accentFill": 0.1
+  },
+  "font": {
+    "family": "Atkinson Hyperlegible Next, sans-serif",
+    "size": {
+      "title": [16, 18],
+      "panelTitle": 15,
+      "label": [12, 14],
+      "secondary": 12
+    }
+  },
+  "shape": {
+    "corner": 18,
+    "line": 1.25,
+    "title": "dots"
+  },
+  "stroke": {
+    "main": 2.5,
+    "thin": 2,
+    "guide": 1.25,
+    "beam": 0.75
+  },
+  "arrow": {
+    "length": 8,
+    "halfWidth": 4
+  },
+  "stateRadius": {
+    "twoState": 32,
+    "many": 26,
+    "compact": 20
+  },
+  "dash": {
+    "guide": "4 4"
+  },
+  "motion": {
+    "$comment": "Animated SVG rules, enforced by npx brisingo check-figures. Every animation duration must be in durationsSeconds; the least common multiple of all durations in one file (the full loop) must not exceed maxLoopSeconds.",
+    "durationsSeconds": [1, 1.5, 2, 3, 4, 6, 8, 12],
+    "maxLoopSeconds": 12,
+    "timing": ["linear", "step-end", "step-start", "steps()", "ease-in-out"],
+    "maxAnimatedBytes": 40960
+  },
+  "figure": {
+    "$comment": "Canvas of every static and animated SVG: width and viewBox width equal the page column, so 1 SVG px is 1 page px. Paths under figures/ listed in except are not checked. Remove the key to switch the rule off.",
+    "width": 720,
+    "except": []
+  },
+  "page": {
+    "lightBackground": "#fbf5fa",
+    "darkBackground": "#281b2c"
+  }
+}

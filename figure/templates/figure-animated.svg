@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="120" viewBox="0 0 720 120" color="#3a3a3a" role="img" aria-labelledby="TEMPLATE-title TEMPLATE-desc">
+  <!-- Copy this file to static/figures/<name>-animated.svg, rename TEMPLATE everywhere to the figure name,
+       then replace the content. Rules: .github/instructions/figure-lab.instructions.md -->
+  <title id="TEMPLATE-title">Short title - animated</title>
+  <desc id="TEMPLATE-desc">Describe the motion and what it shows, so the figure also works without the animation.</desc>
+
+  <style>
+    /* CSS only, no SMIL: prefers-reduced-motion can stop CSS.
+       Never write angle brackets in this block: SVG is XML, so they become elements.
+       Shorthand only: name, duration from the token list, timing function, infinite.
+       One clock: the full loop (4 s here) is a whole number of every period.
+       Seamless: the mover fades out at the end and reappears at the start like a new object;
+       frame 0 shows it, so the first frame is meaningful. */
+    .mover { animation: move 4s linear infinite; }
+    .blink { animation: blink 2s step-end infinite; }
+    @keyframes move {
+      0%   { transform: translateX(0);     opacity: 1; }
+      90%  { opacity: 1; }
+      100% { transform: translateX(520px); opacity: 0; }
+    }
+    @keyframes blink { 0% { opacity: 1; } 50% { opacity: 0.2; } 100% { opacity: 1; } }
+
+    /* Reduced motion: freeze on the most informative frame, not on frame 0 by accident. */
+    @media (prefers-reduced-motion: reduce) {
+      .mover, .blink { animation: none; }
+      .mover { transform: translateX(260px); }
+    }
+  </style>
+
+  <!-- Track (guide line) -->
+  <line x1="100" y1="60" x2="620" y2="60" stroke="currentColor" stroke-width="1" stroke-opacity="0.25"/>
+
+  <!-- Moving object: draw it at the start position, the animation moves it -->
+  <circle class="mover" cx="100" cy="60" r="5" fill="#0d7377"/>
+
+  <!-- Blinking indicator -->
+  <text class="blink" x="360" y="36" font-family="Inter, sans-serif" font-size="12" fill="#d97706" text-anchor="middle">phase</text>
+
+  <text x="360" y="100" font-family="Inter, sans-serif" font-size="12" fill="currentColor" opacity="0.6" text-anchor="middle">Secondary note</text>
+</svg>

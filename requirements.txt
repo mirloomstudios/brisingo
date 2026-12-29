@@ -1,0 +1,12 @@
+# Shared Python environment of the labs (labs/.venv). `npm run setup-labs` installs it.
+# Needs Python 3.10 to 3.13 (kokoro-onnx does not support 3.14 yet).
+# The list of Kokoro voices
+numpy==2.5.5
+# Contact sheets of a video
+pillow==13.0.0
+# Narration: offline Kokoro voice, wav reading, bundled ffmpeg
+kokoro-onnx==0.6.1
+soundfile==0.14.0
+imageio-ffmpeg==0.8.1
+# Draft voices only (online, unofficial); never used for published videos
+edge-tts==7.4.1
