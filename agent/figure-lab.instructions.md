@@ -19,8 +19,8 @@ Also follow [visual-language.instructions.md](visual-language.instructions.md) a
 
 ```
 {{project}}{{tool}}/figure/   the tool
-  check.mjs          the checker (npx brisingo check-figures, also in CI)
-  render-svg.mjs     SVG contact sheets (npx brisingo render-figures)
+  check.mjs          the checker (npx brisingo check-figures, also in CI); its text and translation rules: rules.mjs
+  render-svg.mjs     SVG contact sheets (npx brisingo render-figures); measures the text with overlap.mjs
   render-scenes.mjs  scene contact sheets (npx brisingo render-scenes)
   video-scenes.mjs   turns video scenes into site scenes (npx brisingo video-scenes; config: video-scenes.json)
   templates/         static-figure.svg, figure-animated.svg: start every new SVG from one
@@ -106,7 +106,7 @@ State circles: `fill="none"`, `stroke="currentColor"`, stroke `stroke.main`; rad
 
 ### Dutch version
 
-`<name>_nl.svg` next to `<name>.svg`, with the same width, height, viewBox, structure and colours. Translate only the text, including `<title>` and `<desc>`, with the terms the project file prescribes. The checker enforces the matching geometry.
+`<name>_nl.svg` next to `<name>.svg`, with the same width, height, viewBox, structure and colours. Translate only the text, including `<title>` and `<desc>`, with the terms the project file prescribes. After a change in one file, make it in the other too. **(checked)** A shape that only moved to make room for a longer word is a warning, and so is another number in a label.
 
 ## Rules: animated SVG
 
@@ -170,12 +170,14 @@ Output in `{{work}}/figure/out/`:
 - `<name>.reduced.png`: the prefers-reduced-motion state of an animated SVG.
 - `scene-<id>[.nl].png`: one row per sampled time over the loop (`--frames 8`), plus the reduced-motion still as the last row. Console errors fail the run.
 
+`render-figures` also measures the letters. **ERROR**: text that runs out of the figure. **WARN**: texts that overlap, and text on a line. It measures in the project's font, so a finding can be hard to see on the sheet when that font is not installed: with `page.darkFilter` the sheet shows the font of the computer. Fix every finding, or say in your report why it is meant that way.
+
 Look at every row, light and dark. Check: labels on shapes or on each other, text clipped at the edge, arrowheads off their target, low contrast in the dark panel, frames that contradict the content checks or the caption, a reduced-motion frame that is empty or misleading, translated text that does not fit. If you redrew a file listed in `{{paths.figureBaseline}}`, remove it from `knownDrift` (the checker tells you when it passes).
 
 ## Deliver
 
 1. Publish: move a draft from `{{paths.figureDrafts}}/` into `{{paths.figures}}/` (or `{{paths.scenes}}/`).
-2. Embed in the English and the Dutch lesson inside `<figure>` (a dark-mode filter only applies there; without one, use the two files of `site-figures`). The Dutch lesson points at the `_nl` file.
+2. Embed in the English and the Dutch lesson inside `<figure>` (a dark-mode filter only applies there; without one, use the two files of `site-figures`). The Dutch lesson points at the `_nl` file. **(checked)**
 
 ```html
 <figure>

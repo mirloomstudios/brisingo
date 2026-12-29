@@ -15,6 +15,8 @@
  * A figure's other languages (<name>_nl.svg beside it) are rendered with it.
  * Without file arguments every SVG in paths.figures is rendered.
  * Output: <work>/figure/out/<name>.png (+ <name>.reduced.png)
+ * It also measures the letters in the font of the project. Error: text that runs out of the figure.
+ * Warnings: texts that overlap, text on a line. Exit code 1 on an error.
  * Needs Microsoft Edge or Google Chrome installed (playwright-core drives it);
  * set PW_CHANNEL to pick one, e.g. PW_CHANNEL=chrome.
  */
@@ -27,6 +29,7 @@ import { PROJECT, WORK, paths } from '../config.mjs';
 import { languages } from '../sim/contract.mjs';
 import { stop } from '../stop.mjs';
 import { darkBackground, darkFilter, darkSvg, fontFace, fontFamily, lightBackground } from '../look.mjs';
+import { overlaps } from './overlap.mjs';
 
 const LAB = resolve(fileURLToPath(new URL('.', import.meta.url)));
 const FIGURES = paths.figures;
@@ -148,6 +151,26 @@ async function longestAnimation(page, svg) {
   });
 }
 
+// The mistakes of overlap.mjs, each once, with the time where it first shows.
+async function mistakes(page, svg, times) {
+  const found = new Map();
+  await page.setContent(`<style>${fontFace(fontFamily)} body { margin: 0; } svg { display: block; }</style><div class="row"></div>`);
+  await page.evaluate(async ([source, family]) => {
+    const doc = new DOMParser().parseFromString(source, 'image/svg+xml');
+    document.querySelector('.row').appendChild(document.importNode(doc.documentElement, true));
+    await document.fonts.load(`16px "${family}"`);
+  }, [svg, fontFamily]);
+  for (const t of times) {
+    await page.evaluate((v) => { document.querySelector('.row').dataset.t = String(v); }, t);
+    await seekRows(page);
+    for (const m of await page.locator('svg').first().evaluate(overlaps)) {
+      const key = m.replace(/, \d+ px\)$/, ')');
+      if (!found.has(key)) found.set(key, `${m}${t === null ? '' : ` at ${(t / 1000).toFixed(2)} s`}`);
+    }
+  }
+  return [...found.values()];
+}
+
 async function shoot(page, svg, rows, file) {
   await mount(page, svg, rows);
   await page.evaluate(() => document.fonts.ready);
@@ -175,6 +198,8 @@ const browser = await launch();
 const context = await browser.newContext({ deviceScaleFactor: opts.scale });
 const page = await context.newPage();
 
+let errors = 0;
+let warnings = 0;
 const used = new Set();
 for (const file of files) {
   const svg = readFileSync(file, 'utf8');
@@ -205,6 +230,14 @@ for (const file of files) {
     await page.emulateMedia({ reducedMotion: 'no-preference' });
     console.log(`${reducedFile}  (prefers-reduced-motion)`);
   }
+
+  for (const m of await mistakes(page, svg, times)) {
+    console.log(m.replace(/^(ERROR|WARN ) /, `$1 ${name}: `));
+    if (m.startsWith('ERROR')) errors++;
+    else warnings++;
+  }
 }
 
 await browser.close();
+console.log(`\nrender-figures: ${files.length} figures, ${errors} errors, ${warnings} warnings.`);
+process.exit(errors ? 1 : 0);
