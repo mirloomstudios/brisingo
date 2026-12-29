@@ -147,10 +147,12 @@ To restyle later, ask "restyle the visuals".
 A simulation is one JavaScript file: its controls, a pure function `compute` with the physics, and a drawing on the same engine as the scenes.
 
 ```
-npx brisingo template use sim my-sim    # a working sample to change: a damped oscillator
+npx brisingo template use sim my-sim    # a working sample to change: a damped oscillator, as a draft
 npx brisingo render-sims my-sim --open  # contact sheets, and a page to try it by hand
 npx brisingo check-figures              # the rules that need no browser (put it in CI)
 ```
+
+A new sim starts in `<work>/sim/drafts` (`paths.simDrafts`), which the site does not serve. Move it to `paths.sims` to publish it.
 
 On a page, load `engine.js`, `kit.js`, `sim.js` and the simulation, and call `Sim.mount(element, 'my-sim', { lang, colors, values })`. It returns `{ state, set, setColors, destroy }` and draws no controls: the page makes them from `SIMS['my-sim'].params`. The format is described at the top of [`visual-core/sim.js`](visual-core/sim.js) and in `sim-lab.instructions.md`.
 

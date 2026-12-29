@@ -20,7 +20,7 @@ before(async () => {
   }
   assert.ok(browser, 'these tests need Microsoft Edge or Google Chrome');
   trial = project();
-  assert.equal(trial.run('template', 'use', 'sim', 'my-sim').status, 0);
+  assert.equal(trial.publishedSample('my-sim').status, 0);
   writeFileSync(join(trial.dir, 'static', 'figures', 'dot.svg'), '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 200"><text x="20" y="40" font-family="Inter, sans-serif" font-size="18">a figure</text></svg>');
   deck('all', `{ title: 'All', files: ['static/sims/my-sim.js'], slides: [
     { title: 'A sim', sim: 'my-sim', values: { damping: 0 }, steps: [{ set: { start: 'push' } }, { play: 'damping', seconds: 1 }], caption: ['one', 'two', 'k_B is **bold** & <safe>'], notes: 'First.\\n\\nSecond.' },

@@ -4,6 +4,12 @@
 
 - The package moves to npm as `brisingo`, and installing it needs no login. A project that used `@mirloomstudios/brisingo` from GitHub Packages runs `npm install --save-dev brisingo`, and drops the `@mirloomstudios` line in `.npmrc` and the registry login in CI.
 - `doctor`, `update` and `sync-assets` no longer call the visual core outdated when only its line endings differ, as in a Git checkout on Windows.
+- `template use static-figure` and `figure-animated` fill in the figure name; `TEMPLATE` no longer stays in the ids.
+- `template eject` keeps the placeholders, so "template use" still fills them in. A `sim` template ejected earlier holds the name `sim` in `SIMS['sim']`: eject it again, or put `__NAME__` back.
+- A starter copied with `template use` or `eject` has no text below the smallest size of the project's tokens.
+- `render-figures <name>` also renders `<name>_nl.svg`, and removes the old pictures of the figures it renders.
+- `template use sim` makes a draft in `<work>/sim/drafts` (`paths.simDrafts`), not in the published folder. `render-sims <name>` finds drafts; move the file to `paths.sims` to publish it.
+- The sim instructions say how to test a sim.
 
 ## 0.9.0
 

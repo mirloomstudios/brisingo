@@ -12,17 +12,19 @@
  *        npm run render-figures -- accelerator-cyclotron
  *
  * Names are looked up in paths.figures, then paths.figureDrafts, the project's templates and the package's templates and fragments.
+ * A figure's other languages (<name>_nl.svg beside it) are rendered with it.
  * Without file arguments every SVG in paths.figures is rendered.
  * Output: <work>/figure/out/<name>.png (+ <name>.reduced.png)
  * Needs Microsoft Edge or Google Chrome installed (playwright-core drives it);
  * set PW_CHANNEL to pick one, e.g. PW_CHANNEL=chrome.
  */
 
-import { readFileSync, readdirSync, existsSync, mkdirSync, statSync } from 'fs';
+import { readFileSync, readdirSync, existsSync, mkdirSync, rmSync, statSync } from 'fs';
 import { join, resolve, basename, dirname, extname } from 'path';
 import { fileURLToPath } from 'url';
 import { createRequire } from 'module';
 import { PROJECT, WORK, paths } from '../config.mjs';
+import { languages } from '../sim/contract.mjs';
 import { stop } from '../stop.mjs';
 import { darkBackground, darkFilter, darkSvg, fontFace, fontFamily, lightBackground } from '../look.mjs';
 
@@ -63,7 +65,10 @@ function resolveFigure(name) {
   return hit;
 }
 
-const files = names.length ? names.map(resolveFigure) : walk(FIGURES);
+// nl counts also before the config names the lessons, as it does for the checker.
+const suffixes = [...new Set(['nl', ...languages(paths)])].map((l) => `_${l}`);
+const twins = (file) => [file, ...suffixes.map((s) => join(dirname(file), `${basename(file, '.svg')}${s}.svg`)).filter((f) => existsSync(f))];
+const files = names.length ? [...new Set(names.map(resolveFigure).flatMap(twins))] : walk(FIGURES);
 
 // ---------------------------------------------------------------------------
 // Page template
@@ -176,6 +181,11 @@ for (const file of files) {
   let name = basename(file, '.svg');
   if (used.has(name)) name = `${basename(dirname(file))}-${name}`;
   used.add(name);
+  // The old pictures go first: none stays behind for a figure that stopped moving, lost a twin or no longer renders.
+  for (const stem of [name, ...suffixes.map((s) => name + s)]) {
+    if (stem !== name && files.some((f) => basename(f, '.svg') === stem)) continue;
+    for (const end of ['.png', '.reduced.png']) rmSync(join(opts.out, stem + end), { force: true });
+  }
   const duration = await longestAnimation(page, svg);
   const animated = duration > 0;
   const times = animated

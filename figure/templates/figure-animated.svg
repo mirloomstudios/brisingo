@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="720" height="120" viewBox="0 0 720 120" color="#3a3a3a" role="img" aria-labelledby="TEMPLATE-title TEMPLATE-desc">
-  <!-- Copy this file to static/figures/<name>-animated.svg, rename TEMPLATE everywhere to the figure name,
-       then replace the content. Rules: .github/instructions/figure-lab.instructions.md -->
-  <title id="TEMPLATE-title">Short title - animated</title>
-  <desc id="TEMPLATE-desc">Describe the motion and what it shows, so the figure also works without the animation.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="120" viewBox="0 0 720 120" color="#3a3a3a" role="img" aria-labelledby="__NAME__-title __NAME__-desc">
+  <!-- "template use" fills in the figure name, which ends in -animated. Replace the content,
+       then publish the file as static/figures/<name>-animated.svg. Rules: .github/instructions/figure-lab.instructions.md -->
+  <title id="__NAME__-title">Short title - animated</title>
+  <desc id="__NAME__-desc">Describe the motion and what it shows, so the figure also works without the animation.</desc>
 
   <style>
     /* CSS only, no SMIL: prefers-reduced-motion can stop CSS.

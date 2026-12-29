@@ -45,6 +45,7 @@
         "videos": { "type": "string" },
         "decks": { "type": "string" },
         "figureDrafts": { "type": "string" },
+        "simDrafts": { "type": "string", "description": "Sims being made, not served yet; default: <work>/sim/drafts." },
         "templates": { "type": "string", "description": "The project's own templates (figure/, video/, deck/), made with 'brisingo template'; default: <work>/templates." },
         "figureBaseline": { "type": "string" },
         "videoScenes": { "type": "string" },

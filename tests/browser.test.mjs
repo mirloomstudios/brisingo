@@ -87,15 +87,25 @@ test('an unknown sim gives a clear error', async () => {
   await page.close();
 });
 
+test('a new sim starts as a draft that can be checked and rendered', () => {
+  assert.equal(trial.run('template', 'use', 'sim', 'first-try').status, 0);
+  assert.ok(existsSync(trial.draft('first-try')) && !existsSync(trial.sim('first-try')), 'nothing is published yet');
+  assert.match(trial.run('render-sims').out, /No simulations .*name a draft .*first-try/);
+  assert.equal(trial.run('check-figures', trial.draft('first-try')).status, 0);
+  const sheets = trial.run('render-sims', 'first-try', '--lang', 'en');
+  assert.equal(sheets.status, 0, sheets.out);
+});
+
 test('a new project gets the runner, and a sim from the template passes every check', () => {
   assert.ok(existsSync(join(trial.dir, 'static', 'visual-core', 'sim.js')));
-  assert.equal(trial.run('template', 'use', 'sim', 'my-sim').status, 0);
+  assert.equal(trial.publishedSample('my-sim').status, 0);
   assert.match(readFileSync(trial.sim('my-sim'), 'utf8'), /SIMS\['my-sim'\]/);
   const check = trial.run('check-figures');
   assert.equal(check.status, 0, check.out);
   const sheets = trial.run('render-sims');
   assert.equal(sheets.status, 0, sheets.out);
   assert.match(sheets.out, /1 sims, 0 errors, 0 warnings/);
+  assert.notEqual(trial.run('template', 'use', 'sim', 'my-sim').status, 0, 'no draft under the name of a published sim');
   for (const f of ['my-sim.png', 'my-sim.nl.png', 'my-sim.html']) assert.ok(existsSync(join(trial.dir, 'labs', 'sim', 'out', f)), f);
 });
 

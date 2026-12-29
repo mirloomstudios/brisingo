@@ -1,6 +1,6 @@
 // A throwaway project in the temp folder, made with the package's own commands.
 import { spawnSync } from 'child_process';
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, unlinkSync, writeFileSync } from 'fs';
+import { mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, symlinkSync, unlinkSync, writeFileSync } from 'fs';
 import { tmpdir } from 'os';
 import { dirname, join } from 'path';
 import { fileURLToPath } from 'url';
@@ -29,5 +29,13 @@ export function project() {
     unlinkSync(join(dir, 'node_modules'));
     rmSync(dir, { recursive: true, force: true });
   };
-  return { dir, run, sim: (name) => join(dir, 'static', 'sims', `${name}.js`), remove };
+  const sim = (name) => join(dir, 'static', 'sims', `${name}.js`);
+  const draft = (name) => join(dir, 'labs', 'sim', 'drafts', `${name}.js`);
+  // The sample sim, published: a new one starts as a draft.
+  const publishedSample = (name) => {
+    const made = run('template', 'use', 'sim', name);
+    if (made.status === 0) renameSync(draft(name), sim(name));
+    return made;
+  };
+  return { dir, run, sim, draft, publishedSample, remove };
 }

@@ -13,6 +13,7 @@ Also follow [visual-language.instructions.md](visual-language.instructions.md) a
 
 ```
 {{project}}{{paths.sims}}/[<topic>/]<id>.js        published sims, one per file, both languages (served to the browser)
+{{project}}{{paths.simDrafts}}/<id>.js              sims you are still making (not served)
 {{project}}{{paths.visualCore}}/sim.js       the runner the site serves (npx brisingo sync-assets; never edit)
 {{project}}{{tool}}/sim/templates/sim.js     the sample: start from it
 {{project}}{{tool}}/sim/sheets.mjs           the review tool (npx brisingo render-sims)
@@ -22,7 +23,7 @@ Also follow [visual-language.instructions.md](visual-language.instructions.md) a
 ## Workflow
 
 1. **Brief:** the one thing the reader finds out by moving a control, the controls, the lesson. Name the model and its formula.
-2. **Start** with `npx brisingo template use sim <id>`. Replace the physics and the drawing, keep the shape.
+2. **Start** with `npx brisingo template use sim <id>`, which makes a draft in `{{paths.simDrafts}}/`. Replace the physics and the drawing, keep the shape. `render-sims <id>` finds a draft by its name; without a name it renders the published sims.
 3. **Physics first.** Write `compute` and its checks (limits, known values, conservation) in the comment at the top before drawing.
 4. **Sheets, look, fix** (review loop below) until clean. Then try the preview page by hand.
 5. **Deliver.**
@@ -77,11 +78,12 @@ Every label and text is `{ en: '...', nl: '...' }`, one entry per project langua
 From `{{project}}`:
 
 ```
-npx brisingo render-sims                                        all sims
+npx brisingo render-sims                                        all published sims
 npx brisingo render-sims <id> [--lang nl]                       one sim, optionally in one language
 npx brisingo render-sims <id> --params '{"<param>": <value>}'   one extra case
 npx brisingo render-sims <id> --open                            also open the preview page
 npx brisingo check-figures                                      the rules marked (checked), without a browser
+npx brisingo check-figures {{paths.simDrafts}}/<id>.js       the same for a draft
 ```
 
 `{{work}}/sim/out/<id>[.nl].png` has one row per case: the defaults, each slider at both ends, each option of a choice. The columns are light, dark and narrow. Errors: a broken rule, a page error, `NaN` in the drawing, text under 13 px or outside the frame. Warnings: texts that overlap and colours that are not tokens.
@@ -90,9 +92,29 @@ Look at every row: the content checks hold at both ends of every slider (state e
 
 `{{work}}/sim/out/<id>.html` is the sim with its controls, both themes and every language. Move each control through its whole range: the sheets do not show the transitions.
 
+## Tests
+
+The sheets show a sim; a test keeps its physics right. Give a published sim one in the project's test folder. `loadSims` runs the files without a browser:
+
+```js
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { loadSims } from 'brisingo/sim/load.mjs';
+
+const { SIMS, Sim } = loadSims(['{{paths.sims}}/my-sim.js']); // from {{project}}
+const plain = (v) => JSON.parse(JSON.stringify(v)); // results come from the sim's own context
+
+test('a mass twice as large falls just as fast', () => {
+  const time = (mass) => plain(Sim.compute(SIMS['my-sim'], { mass })).time;
+  assert.equal(time(2), time(4));
+});
+```
+
+Test what the reader learns from it: limits, known values and conservation, the same checks as in the comment at the top of the file. Run with `node --test <file>`.
+
 ## Deliver
 
-1. The file in `{{paths.sims}}/`, sheets clean, 0 errors.
+1. The file moved from `{{paths.simDrafts}}/` to `{{paths.sims}}/`, sheets clean, 0 errors.
 2. The embed in the lesson of every language, with the site component that the project file names. A page draws a sim with `Sim.mount`, after `engine.js`, `kit.js` and `sim.js`; the page makes the controls from `SIMS[id].params`:
 
 ```js
