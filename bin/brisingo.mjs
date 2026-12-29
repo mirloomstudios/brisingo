@@ -37,8 +37,8 @@ Labs
   style                                       style sample of the tokens (palette, text, strokes), light and dark
   style list | use <name> | check             the ready-made styles; start from one; check the rules of yours
   style try [name ...]                        one picture to judge a style by: figures, slides and a sim; or styles side by side
-  check-figures [file ...]                    figure and sim colour checks
-  render-figures [name ...]                   SVG figure sheets
+  check-figures [file ...]                    the rules of figures, sims and the pages that show them
+  render-figures [name ...]                   SVG figure sheets, finds text that is cut off or on a line
   site-figures [--check]                      write each figure for the site, light and dark, with the font inside
   render-scenes [name ...]                    scene sheets
   video-scenes                                generate site scenes from video scenes

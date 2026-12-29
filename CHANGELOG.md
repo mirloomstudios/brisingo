@@ -3,6 +3,16 @@
 ## Unreleased
 
 - The package moves to npm as `brisingo`, and installing it needs no login. A project that used `@mirloomstudios/brisingo` from GitHub Packages runs `npm install --save-dev brisingo`, and drops the `@mirloomstudios` line in `.npmrc` and the registry login in CI.
+- `check-figures` is stricter, so it can report errors in figures that passed before:
+  - text below the smallest `font.size` of the tokens (an index or a power may be smaller);
+  - a translated figure whose drawing, `data-phone` or `<style>` differs from the English one, or whose `<desc>` is not translated. A part that only moved, or another number in a label, is a warning;
+  - a page in `paths.lessons` that shows a figure in the wrong language, or one that does not exist.
+- `render-figures` measures the letters in the project's font. Text that runs out of the figure is an error, and the command then ends with exit code 1. Texts that overlap and text on a line are warnings.
+
+## 0.9.1
+
+Released as `@mirloomstudios/brisingo` on GitHub Packages.
+
 - `doctor`, `update` and `sync-assets` no longer call the visual core outdated when only its line endings differ, as in a Git checkout on Windows.
 - `template use static-figure` and `figure-animated` fill in the figure name; `TEMPLATE` no longer stays in the ids.
 - `template eject` keeps the placeholders, so "template use" still fills them in. A `sim` template ejected earlier holds the name `sim` in `SIMS['sim']`: eject it again, or put `__NAME__` back.

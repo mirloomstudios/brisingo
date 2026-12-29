@@ -4,7 +4,8 @@
  *
  * Validates SVG figures (paths.figures in labs.config.json) and sims (paths.sims)
  * against the visual tokens (paths.tokens). A sim is also run on its defaults and
- * limits, see sim/contract.mjs.
+ * limits, see sim/contract.mjs. Without file arguments the lessons (paths.lessons) are read
+ * too: each page has to show the figures in its own language.
  *
  * Run:   brisingo check-figures [file ...]     (npm run check-figures)
  *
@@ -14,11 +15,13 @@
  */
 
 import { readFileSync, readdirSync, existsSync, statSync } from 'fs';
-import { join, resolve, relative, extname, basename, dirname } from 'path';
+import { join, resolve, relative, extname, basename, dirname, sep } from 'path';
 import { PROJECT, paths } from '../config.mjs';
 import { stop } from '../stop.mjs';
 import { languages, simIssues } from '../sim/contract.mjs';
 import { loadSims } from '../sim/load.mjs';
+import { hasText, pageIssues, smallText, twinIssues } from './rules.mjs';
+import { elements } from './svg.mjs';
 
 const FIGURES = paths.figures;
 const SIMS = paths.sims;
@@ -29,6 +32,10 @@ const baseline = paths.figureBaseline && existsSync(paths.figureBaseline) ? JSON
 const PALETTE = new Set(Object.values(tokens.colors).map((h) => h.toLowerCase()));
 const MOTION = tokens.motion;
 const FONT = tokens.font.family;
+const SMALLEST = Math.min(...Object.values(tokens.font.size ?? {}).flat().filter(Number.isFinite));
+const LANGS = languages(paths);
+// nl counts also before the config names the lessons.
+const ENDS = [...new Set(['nl', ...LANGS])].filter((l) => l !== 'en').map((l) => `_${l}`);
 const NAMED_OK = new Set(['none', 'currentcolor', 'transparent', 'inherit']);
 const EM_DASH = /\u2014|\\u2014|&#8212;|&#x2014;|&mdash;/i;
 const MOJIBAKE = /\u00e2\u20ac|\u00c3[\u0080-\u00bf]|\ufffd/;
@@ -39,6 +46,7 @@ function walk(dir, ext) {
   if (!existsSync(dir)) return [];
   const out = [];
   for (const entry of readdirSync(dir)) {
+    if (entry === 'node_modules') continue;
     const full = join(dir, entry);
     if (statSync(full).isDirectory()) out.push(...walk(full, ext));
     else if (extname(entry) === ext) out.push(full);
@@ -133,7 +141,7 @@ function checkAnimation(file, text, issues) {
   }
 }
 
-function checkSvg(file, text, issues, exempt) {
+function checkSvg(file, text, issues, notes, exempt) {
   if (EM_DASH.test(text)) issues.push('contains an em dash (U+2014); use " - " or rephrase');
   if (exempt) return;
   // XML comments may mention forbidden things ("no <marker>"); check the markup only.
@@ -191,18 +199,18 @@ function checkSvg(file, text, issues, exempt) {
 
   checkColours(text, issues);
 
-  // Dutch variant must match its English partner's geometry.
-  if (basename(file).endsWith('_nl.svg')) {
-    const partner = file.replace(/_nl\.svg$/, '.svg');
-    if (!existsSync(partner)) {
-      issues.push(`no English partner ${basename(partner)}`);
-    } else {
-      const pTag = readFileSync(partner, 'utf8').match(/<svg\b[^>]*>/)?.[0] ?? '';
-      for (const name of ['width', 'height', 'viewBox']) {
-        if (attr(tag, name) !== attr(pTag, name)) {
-          issues.push(`${name} differs from ${basename(partner)} (${attr(tag, name)} vs ${attr(pTag, name)})`);
-        }
-      }
+  const list = elements(text);
+  issues.push(...smallText(list, SMALLEST));
+
+  // A translation is the same drawing with other words.
+  const end = ENDS.find((e) => basename(file, '.svg').endsWith(e));
+  if (end) {
+    const partner = join(dirname(file), `${basename(file, '.svg').slice(0, -end.length)}.svg`);
+    if (!existsSync(partner)) issues.push(`no English partner ${basename(partner)}`);
+    else {
+      const twin = twinIssues(list, elements(readFileSync(partner, 'utf8')), basename(partner));
+      issues.push(...twin.issues);
+      notes.push(...twin.warnings);
     }
   }
 }
@@ -236,6 +244,13 @@ for (const [i, f] of args.entries()) if (!existsSync(f)) stop(`File not found: $
 const files = args.length
   ? args
   : [...walk(FIGURES, '.svg'), ...walk(SIMS, '.js')];
+// A folder of lessons can hold another one, such as the translations inside the site.
+const pages = args.length ? [] : LANGS.flatMap((lang) => {
+  const dir = paths.lessons[lang];
+  if (!dir) return [];
+  const others = LANGS.map((l) => paths.lessons[l]).filter((d) => d && d !== dir && d.startsWith(dir + sep));
+  return ['.md', '.mdx'].flatMap((ext) => walk(dir, ext)).filter((f) => !others.some((d) => f.startsWith(d + sep))).map((file) => ({ file, lang }));
+});
 
 const knownDrift = new Set(baseline.knownDrift ?? []);
 const exemptPrefixes = baseline.exempt ?? [];
@@ -261,11 +276,17 @@ for (const file of files) {
   const rel = toPosix(relative(PROJECT, file));
   const key = toPosix(relative(dirname(extname(file) === '.svg' ? FIGURES : SIMS), file));
   const issues = [];
+  const notes = [];
   const text = readUtf8(file, issues);
   if (text !== null) {
-    if (extname(file) === '.svg') checkSvg(file, text, issues, exemptPrefixes.some((p) => key.startsWith(p)));
+    if (extname(file) === '.svg') checkSvg(file, text, issues, notes, exemptPrefixes.some((p) => key.startsWith(p)));
     else checkSim(text, issues);
     if (extname(file) === '.js') checkContract(file, issues);
+  }
+
+  for (const note of notes) {
+    console.log(`WARN  ${rel}: ${note}`);
+    warnings++;
   }
 
   const drift = knownDrift.has(key);
@@ -280,5 +301,15 @@ for (const file of files) {
   }
 }
 
-console.log(`\ncheck-figures: ${files.length} files, ${errors} errors, ${warnings} warnings.`);
+if (pages.length) {
+  const figures = new Map(files.filter((f) => extname(f) === '.svg').map((f) => [toPosix(relative(FIGURES, f)).replace(/\.svg$/, ''), hasText(elements(readFileSync(f, 'utf8')))]));
+  for (const { file, lang } of pages) {
+    for (const { line, text } of pageIssues(readFileSync(file, 'utf8'), { lang, langs: LANGS, figures, folder: basename(FIGURES) })) {
+      console.log(`ERROR ${toPosix(relative(PROJECT, file))}:${line}: ${text}`);
+      errors++;
+    }
+  }
+}
+
+console.log(`\ncheck-figures: ${files.length} files${pages.length ? ` and ${pages.length} pages` : ''}, ${errors} errors, ${warnings} warnings.`);
 process.exit(errors ? 1 : 0);

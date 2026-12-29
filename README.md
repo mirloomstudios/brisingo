@@ -187,8 +187,8 @@ Run from the folder with `labs.config.json`.
 | `template [list\|use T NAME\|eject T\|add NAME PATH]` | Start a figure, sim, video or deck from a template; keep, change and add the project's own |
 | `update [--check] [--force]` | Refresh the managed instruction files, the `AGENTS.md` block and the visual core after an upgrade |
 | `sync-assets [--check]` | Copy only the visual core |
-| `check-figures [file ...]` | Colour, font and motion checks for figures, and the rules of simulations (put it in CI) |
-| `render-figures [name ...]` | Figure sheets |
+| `check-figures [file ...]` | Colour, font, text size and motion checks for figures, translations that differ, pages that show a figure in the wrong language, and the rules of simulations (put it in CI) |
+| `render-figures [name ...]` | Figure sheets, and text that is cut off, on other text or on a line |
 | `site-figures [--check]` | Write each figure for the site, light and dark, with the font inside |
 | `render-scenes <id> [--lang L]` | Scene sheets |
 | `video-scenes` | Generate site scenes from video scenes (run before the site build) |
