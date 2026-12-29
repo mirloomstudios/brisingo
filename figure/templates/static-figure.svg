@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="720" height="160" viewBox="0 0 720 160" color="#3a3a3a" role="img" aria-labelledby="TEMPLATE-title TEMPLATE-desc">
-  <!-- Copy this file, rename TEMPLATE everywhere to the figure name, then replace the content.
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="160" viewBox="0 0 720 160" color="#3a3a3a" role="img" aria-labelledby="__NAME__-title __NAME__-desc">
+  <!-- "template use" fills in the figure name. Replace the content.
        The canvas is the page column wide (720): spread the content over it, or centre narrower content. -->
-  <title id="TEMPLATE-title">Short title</title>
-  <desc id="TEMPLATE-desc">What a screen-reader user needs to know: the objects, how they relate, and the point of the figure.</desc>
+  <title id="__NAME__-title">Short title</title>
+  <desc id="__NAME__-desc">What a screen-reader user needs to know: the objects, how they relate, and the point of the figure.</desc>
 
   <!-- Figure title (optional; the figcaption often does this job) -->
   <text x="360" y="26" font-family="Inter, sans-serif" font-size="16" font-weight="600" fill="currentColor" text-anchor="middle">Figure title</text>

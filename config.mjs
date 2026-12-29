@@ -34,5 +34,7 @@ paths.lessons ??= {};
 export const WORK = paths.work;
 // The project's own templates (committed): figure/, video/ and deck/ folders; they win over the package's.
 paths.templates ??= join(WORK, 'templates');
+// Sims being made: not served until they move to paths.sims.
+paths.simDrafts ??= join(WORK, 'sim', 'drafts');
 export const BRAND = config.brand ?? '';
 export const TAGLINE = config.tagline ?? '';

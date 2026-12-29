@@ -430,14 +430,17 @@ function templateList(ctx) {
   return all;
 }
 
-// The package's templates have the look of assets/visual-tokens.json; a copy gets the look of the project.
+// The package's templates have the look of assets/visual-tokens.json; a copy gets the look of the project,
+// and no text below the project's smallest size.
 function restyler(tokens) {
   const start = readJson(join(TOOL, 'assets', 'visual-tokens.json'));
   const hex = new Map(Object.entries(start.colors).map(([name, from]) => [from.toLowerCase(), tokens.colors?.[name] ?? from]));
   const width = new Map(['main', 'thin', 'guide'].map((k) => [String(start.stroke[k]), tokens.stroke?.[k] ?? start.stroke[k]]));
+  const smallest = Math.min(...Object.values(tokens.font?.size ?? {}).flat().filter(Number.isFinite));
   return (s, file) => {
     s = s.replace(/#[0-9a-f]{6}\b/gi, (h) => hex.get(h.toLowerCase()) ?? h);
     if (!file.endsWith('.svg')) return s;
+    if (Number.isFinite(smallest)) s = s.replace(/font-size="([\d.]+)"/g, (m, size) => (Number(size) < smallest ? `font-size="${smallest}"` : m));
     return s.replaceAll(`font-family="${start.font.family}"`, `font-family="${(tokens.font?.family ?? start.font.family).replace(/"/g, "'")}"`)
       .replace(/stroke-width="([\d.]+)"/g, (m, w) => (width.has(w) ? `stroke-width="${width.get(w)}"` : m))
       .replaceAll(` opacity="${start.opacity.secondaryText}"`, ` opacity="${tokens.opacity?.secondaryText ?? start.opacity.secondaryText}"`);
@@ -446,12 +449,14 @@ function restyler(tokens) {
 
 function copyTemplate(src, dest, ctx, name, raw = false) {
   const restyle = raw ? undefined : restyler(ctx.tokens);
-  name = basename(name);
-  const title = name.replace(/[-_]+/g, ' ').replace(/^./, (c) => c.toUpperCase());
+  // Without a name the placeholders stay: an ejected template is still a template.
+  name &&= basename(name);
+  const title = name?.replace(/[-_]+/g, ' ').replace(/^./, (c) => c.toUpperCase());
   const one = (from, to) => {
     mkdirSync(dirname(to), { recursive: true });
     if (raw || !TEXT.test(from)) { copyFileSync(from, to); return; }
-    let s = readFileSync(from, 'utf8').replace(/__TITLE__/g, title).replace(/__NAME__/g, name);
+    let s = readFileSync(from, 'utf8');
+    if (name) s = s.replace(/__TITLE__/g, title).replace(/__NAME__/g, name);
     writeText(to, restyle(s, from));
   };
   const walk = (from, to) => {
@@ -480,10 +485,11 @@ function template() {
     if (sub === 'use') {
       if (!a || !b) fail('Usage: template use <template> <new-name>');
       const t = find(a);
-      const dest = { figure: join(ctx.paths.figureDrafts, `${b}.svg`), sim: join(ctx.paths.sims, `${b}.js`), video: join(ctx.paths.videos, b), deck: join(ctx.paths.decks, b) }[t.kind];
+      const dest = { figure: join(ctx.paths.figureDrafts, `${b}.svg`), sim: join(ctx.paths.simDrafts, `${b}.js`), video: join(ctx.paths.videos, b), deck: join(ctx.paths.decks, b) }[t.kind];
       guard(dest);
+      if (t.kind === 'sim') guard(join(ctx.paths.sims, `${b}.js`));
       copyTemplate(t.src, dest, ctx, b);
-      const next = { figure: `npx brisingo render-figures ${b}`, sim: `npx brisingo render-sims ${basename(b)} --open`, video: `npx brisingo video ${b} --sheets`, deck: `npx brisingo slides ${b} --sheets` }[t.kind];
+      const next = { figure: `npx brisingo render-figures ${b}`, sim: `npx brisingo render-sims ${basename(b)} --open. Move it to ${shown(ctx.paths.sims)} to publish it`, video: `npx brisingo video ${b} --sheets`, deck: `npx brisingo slides ${b} --sheets` }[t.kind];
       console.log(`  created  ${shown(dest)} (from ${t.project ? 'project' : 'package'} template ${t.name})\nNext: edit it, then ${next}`);
     } else if (sub === 'eject') {
       if (!a) fail('Usage: template eject <template>');
@@ -491,7 +497,7 @@ function template() {
       if (t.project) fail(`${t.name} is already a project template: ${shown(t.src)}`);
       const dest = projectDir(t.kind, t.name);
       guard(dest);
-      copyTemplate(t.src, dest, ctx, t.name);
+      copyTemplate(t.src, dest, ctx);
       console.log(`  created  ${shown(dest)}: edit it here; "template use ${t.name}" and render-figures now take this copy.`);
     } else if (sub === 'add') {
       if (!a || !b) fail('Usage: template add <name> <path-to-svg-or-folder>');
@@ -515,7 +521,7 @@ async function doctor() {
   console.log(`Brisingo ${VERSION}, config ${shown(ctx.CONFIG_FILE)}`);
 
   console.log('\nConfig paths');
-  const generated = new Set(['work', 'videoScenesOut', 'templates']);
+  const generated = new Set(['work', 'videoScenesOut', 'templates', 'simDrafts']);
   for (const [k, v] of Object.entries(ctx.paths)) {
     for (const [key, p] of typeof v === 'string' ? [[k, v]] : Object.entries(v).map(([l, q]) => [`${k}.${l}`, q])) {
       if (existsSync(p)) console.log(`  ok       ${key}: ${shown(p)}`);

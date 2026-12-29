@@ -158,7 +158,7 @@ A scene from a video (`{{paths.videos}}/<video>/scenes.js`) can be embedded in a
 From `{{project}}`:
 
 ```
-npx brisingo render-figures <name> <name>_nl   SVG (static or animated; names in {{paths.figures}}, the drafts, templates or fragments)
+npx brisingo render-figures <name>             also renders <name>_nl.svg; SVG (static or animated; names in {{paths.figures}}, the drafts, templates or fragments)
 npx brisingo render-scenes <id>                scene, English
 npx brisingo render-scenes <id> --lang nl      scene, Dutch
 npx brisingo check-figures                     must report 0 errors

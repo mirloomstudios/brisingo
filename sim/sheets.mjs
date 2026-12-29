@@ -5,6 +5,8 @@
  * Contact sheets and a preview page for the JavaScript sims in paths.sims: one row per case (the defaults, every
  * slider at both ends, every option of a choice), light, dark and, when the sim has one, its narrow layout.
  *
+ * A name is looked up in paths.sims, then in paths.simDrafts. Without names, only the published sims are rendered.
+ *
  * Run:   brisingo render-sims [name-or-path ...] [--lang nl] [--params '{"id": value}'] [--scale 1] [--open]
  *
  * Output: <work>/sim/out/<id>[.<lang>].png, one per language, and <id>.html to try it by hand (--open opens it).
@@ -34,12 +36,14 @@ for (let i = 0; i < argv.length; i++) {
 }
 
 const walk = (dir) => (existsSync(dir) ? readdirSync(dir).flatMap((e) => { const f = join(dir, e); return statSync(f).isDirectory() ? walk(f) : [f]; }) : []);
-const all = walk(paths.sims).filter((f) => extname(f) === '.js');
-const js = names.length ? [] : all;
+const scripts = (dir) => walk(dir).filter((f) => extname(f) === '.js');
+const published = scripts(paths.sims), drafts = scripts(paths.simDrafts);
+const js = names.length ? [] : published;
 for (const n of names) {
   const direct = resolve(n);
-  const hits = existsSync(direct) && statSync(direct).isFile() ? [direct]
-    : all.filter((f) => basename(f, extname(f)) === basename(n, extname(n)) && ['', '.js'].includes(extname(n)));
+  const named = (f) => basename(f, extname(f)) === basename(n, extname(n)) && ['', '.js'].includes(extname(n));
+  const found = published.filter(named);
+  const hits = existsSync(direct) && statSync(direct).isFile() ? [direct] : found.length ? found : drafts.filter(named);
   if (!hits.length) { console.error(`Simulation not found: ${n}`); process.exit(1); }
   js.push(...hits);
 }
@@ -47,7 +51,7 @@ for (const n of names) {
 let errors = 0, warnings = 0;
 const report = (kind, where, m) => { console.log(`${kind} ${where}: ${m}`); if (kind === 'ERROR') errors++; else warnings++; };
 if (js.length) await render();
-else console.log(`No simulations in ${paths.sims}`);
+else console.log(`No simulations in ${paths.sims}${drafts.length ? `; name a draft to render it (${drafts.map((f) => basename(f, '.js')).join(', ')})` : ''}`);
 
 if (js.length) console.log(`\nrender-sims: ${js.length} sims, ${errors} errors, ${warnings} warnings.`);
 process.exit(errors ? 1 : 0);
