@@ -22,6 +22,7 @@ import { languages, simIssues } from '../sim/contract.mjs';
 import { loadSims } from '../sim/load.mjs';
 import { hasText, pageIssues, smallText, twinIssues } from './rules.mjs';
 import { elements } from './svg.mjs';
+import { listIssues } from './words.mjs';
 
 const FIGURES = paths.figures;
 const SIMS = paths.sims;
@@ -202,6 +203,8 @@ function checkSvg(file, text, issues, notes, exempt) {
   const list = elements(text);
   issues.push(...smallText(list, SMALLEST));
 
+  for (const end of ENDS) issues.push(...listIssues(file, end.slice(1)));
+
   // A translation is the same drawing with other words.
   const end = ENDS.find((e) => basename(file, '.svg').endsWith(e));
   if (end) {
@@ -299,6 +302,13 @@ for (const file of files) {
     if (drift) warnings++;
     else errors++;
   }
+}
+
+for (const file of args.length ? [] : walk(FIGURES, '.json')) {
+  const end = ENDS.find((e) => file.endsWith(`.${e.slice(1)}.json`));
+  if (!end || existsSync(`${file.slice(0, -end.length - 5)}.svg`)) continue;
+  console.log(`ERROR ${toPosix(relative(PROJECT, file))}: there is no figure for these words`);
+  errors++;
 }
 
 if (pages.length) {

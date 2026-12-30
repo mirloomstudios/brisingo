@@ -57,6 +57,7 @@ Project templates live in `{{paths.templates}}` (`figure/<name>.svg`, `sim/<name
 | `npx brisingo video <video> --sheets` (`--draft`, no flag = full render) | video |
 | `npx brisingo slides <deck> --sheets` (`--open`) | slide |
 | `npx brisingo render-figures <name> [<name>_nl]` | figure (SVG) |
+| `npx brisingo translate-figures <name>` (`--words` first) | figure (SVG): the Dutch file, from the figure and its words |
 | `npx brisingo site-figures` | figure (SVG): the light and dark files for the site, when the tokens have no `page.darkFilter` |
 | `npx brisingo render-scenes <id> [--lang nl]` | figure (scene) |
 | `npx brisingo check-figures` | figure + sim: colours and the rules of a sim (CI runs it) |

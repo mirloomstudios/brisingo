@@ -188,6 +188,7 @@ Run from the folder with `labs.config.json`.
 | `update [--check] [--force]` | Refresh the managed instruction files, the `AGENTS.md` block and the visual core after an upgrade |
 | `sync-assets [--check]` | Copy only the visual core |
 | `check-figures [file ...]` | Colour, font, text size and motion checks for figures, translations that differ, pages that show a figure in the wrong language, and the rules of simulations (put it in CI) |
+| `translate-figures [--words] [name ...]` | Makes `<name>_nl.svg` from the figure and its words in `<name>.nl.json`; `--words` makes or completes that list |
 | `render-figures [name ...]` | Figure sheets, and text that is cut off, on other text or on a line |
 | `site-figures [--check]` | Write each figure for the site, light and dark, with the font inside |
 | `render-scenes <id> [--lang L]` | Scene sheets |

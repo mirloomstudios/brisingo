@@ -30,6 +30,7 @@ import { languages } from '../sim/contract.mjs';
 import { stop } from '../stop.mjs';
 import { darkBackground, darkFilter, darkSvg, fontFace, fontFamily, lightBackground } from '../look.mjs';
 import { overlaps } from './overlap.mjs';
+import { listIssues } from './words.mjs';
 
 const LAB = resolve(fileURLToPath(new URL('.', import.meta.url)));
 const FIGURES = paths.figures;
@@ -231,6 +232,10 @@ for (const file of files) {
     console.log(`${reducedFile}  (prefers-reduced-motion)`);
   }
 
+  for (const s of suffixes.filter((x) => x !== '_en')) for (const i of listIssues(file, s.slice(1))) {
+    console.log(`WARN  ${name}: ${i}`);
+    warnings++;
+  }
   for (const m of await mistakes(page, svg, times)) {
     console.log(m.replace(/^(ERROR|WARN ) /, `$1 ${name}: `));
     if (m.startsWith('ERROR')) errors++;

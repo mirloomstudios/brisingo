@@ -7,6 +7,7 @@
   - text below the smallest `font.size` of the tokens (an index or a power may be smaller);
   - a translated figure whose drawing, `data-phone` or `<style>` differs from the English one, or whose `<desc>` is not translated. A part that only moved, or another number in a label, is a warning;
   - a page in `paths.lessons` that shows a figure in the wrong language, or one that does not exist.
+- A figure and its translation can come from one drawing. Draw `<name>.svg`, put the Dutch words in `<name>.nl.json`, and `translate-figures` makes `<name>_nl.svg`. `check-figures` reports a missing translation and a file that is out of date. For figures you already have, `translate-figures --words --all` takes the words from the `_nl` files; it only replaces a file when drawing and labels come out the same. A figure without a list of words keeps working as before.
 - `render-figures` measures the letters in the project's font. Text that runs out of the figure is an error, and the command then ends with exit code 1. Texts that overlap and text on a line are warnings.
 
 ## 0.9.1
