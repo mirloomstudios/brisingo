@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased
+## 0.10.0
+
+The first version on npm.
 
 - The package moves to npm as `brisingo`, and installing it needs no login. A project that used `@mirloomstudios/brisingo` from GitHub Packages runs `npm install --save-dev brisingo`, and drops the `@mirloomstudios` line in `.npmrc` and the registry login in CI.
 - `check-figures` is stricter, so it can report errors in figures that passed before:

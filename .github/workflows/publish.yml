@@ -7,11 +7,17 @@ on:
 
 permissions:
   contents: read
-  id-token: write   # npm trusted publishing: no token is stored
 
 jobs:
+  test:
+    uses: ./.github/workflows/test.yml
+
   publish:
+    needs: test
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write   # npm trusted publishing: no token is stored
     steps:
       - uses: actions/checkout@v4
 
@@ -24,5 +30,12 @@ jobs:
         if: github.ref_type == 'tag'
         run: test "v$(node -p "require('./package.json').version")" = "$GITHUB_REF_NAME"
 
+      # The first version is published by hand: npm only accepts a trusted publisher for a package that exists.
       - name: Publish to npm
-        run: npm publish
+        run: |
+          version=$(node -p "require('./package.json').version")
+          if [ "$(npm view "brisingo@$version" version 2>/dev/null)" = "$version" ]; then
+            echo "brisingo $version is already on npm, nothing to publish."
+          else
+            npm publish
+          fi
