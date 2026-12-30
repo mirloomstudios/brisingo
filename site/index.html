@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<title>Brisingo: the same idea, from every side</title>
+<meta name="description" content="Figures, videos, slides and simulations for teaching and documentation sites, with one look. Your coding agent makes them, and you check them.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://brisingo.mirloomstudios.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Brisingo">
+<meta property="og:title" content="Brisingo: the same idea, from every side">
+<meta property="og:description" content="Figures, videos, slides and simulations for teaching and documentation sites, with one look. Your coding agent makes them, and you check them.">
+<meta property="og:url" content="https://brisingo.mirloomstudios.com/">
+<meta property="og:image" content="https://brisingo.mirloomstudios.com/brand/brands/brisingo/social/brisingo-share-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Brisingo">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/brand/brands/brisingo/icons/favicon.ico" sizes="32x32">
+<link rel="icon" href="/brand/brands/brisingo/icons/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/brand/brands/brisingo/icons/apple-touch-icon-180.png">
+<script src="/brand/shared/js/theme.js" data-start="light" data-key="brisingo-theme"></script>
+<link rel="stylesheet" href="/brand/shared/css/mirloom-shared.css">
+<link rel="stylesheet" href="/brand/brands/brisingo/tokens/brisingo-tokens.css">
+<link rel="stylesheet" href="/brand/brands/brisingo/css/brisingo-components.css">
+<style>
+/* The looks of three made-up projects. The visuals use these, never the colours of Brisingo. */
+[data-look=harbour],[data-theme=light][data-look=harbour]{--page:#F4F7FB;--ink:#1E2B3C;--accent:#1F5FBF;--cool:#A84B08;--soft:#C9D8EC}[data-theme=dark] [data-look=harbour],[data-theme=dark][data-look=harbour]{--page:#16202D;--ink:#E7EEF7;--accent:#7FB2FF;--cool:#FFB066;--soft:#3A4F6A}
+[data-look=plum],[data-theme=light][data-look=plum]{--page:#FBF5FA;--ink:#34203A;--accent:#9A2A83;--cool:#0F6E73;--soft:#E3CDE0}[data-theme=dark] [data-look=plum],[data-theme=dark][data-look=plum]{--page:#281B2C;--ink:#F5EAF4;--accent:#F29BDD;--cool:#6FD0D4;--soft:#573F5D}
+[data-look=sand],[data-theme=light][data-look=sand]{--page:#FAF7EF;--ink:#33291B;--accent:#A2450E;--cool:#2F5FA8;--soft:#E0D5BC}[data-theme=dark] [data-look=sand],[data-theme=dark][data-look=sand]{--page:#29231A;--ink:#F5EFE2;--accent:#F7A873;--cool:#93B9F5;--soft:#564A37}
+[data-theme=dark] [data-theme=light][data-look=harbour]{--page:#F4F7FB;--ink:#1E2B3C;--accent:#1F5FBF;--cool:#A84B08;--soft:#C9D8EC}
+[data-theme=dark] [data-theme=light][data-look=plum]{--page:#FBF5FA;--ink:#34203A;--accent:#9A2A83;--cool:#0F6E73;--soft:#E3CDE0}
+[data-theme=dark] [data-theme=light][data-look=sand]{--page:#FAF7EF;--ink:#33291B;--accent:#A2450E;--cool:#2F5FA8;--soft:#E0D5BC}
+html{scroll-behavior:smooth;scroll-padding-top:92px}
+.lead{font-size:21px;max-width:33em}h2+.lead{margin-top:16px}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:16px;align-items:center;padding-block:8px 32px}.hero .lead{margin-top:24px;max-width:25em}
+.hero img{width:100%;height:min(720px,calc(100svh - 120px));min-height:420px;object-fit:contain}
+.acts{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center;margin-top:30px}.now{margin-top:26px;font-size:17px;color:var(--brisingo-muted);max-width:27em}
+section{padding-block:clamp(60px,7.5vw,104px)}.band{background:var(--brisingo-surface)}
+/* one throw, four visuals */
+.bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 48px;align-items:end;margin-top:32px}
+.pick{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}.pick .m-button{gap:12px;padding-inline:16px}.pick .m-button[aria-pressed=true]{border-color:var(--brisingo-accent);background:var(--brisingo-raised);box-shadow:inset 0 0 0 1px var(--brisingo-accent)}
+.dots{display:flex}.dots i{width:18px;height:18px;border-radius:50%;box-shadow:0 0 0 2px var(--brisingo-surface)}.dots i+i{margin-left:-5px}.dots i:nth-child(1){background:var(--ink)}.dots i:nth-child(2){background:var(--accent)}.dots i:nth-child(3){background:var(--cool)}
+.bar .br-code{min-width:20em}
+.shows{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:40px 24px;margin-top:40px}.shows figure{grid-column:span 5}.shows .wide{grid-column:span 7}
+.v{background:var(--page);color:var(--ink);border-radius:var(--brisingo-radius-md);overflow:hidden;box-shadow:inset 0 0 0 1px var(--soft);font-family:var(--m-science-ui);word-spacing:0;transition:background-color .25s}
+.v svg{display:block;width:100%;height:auto}.v text{font:500 19px var(--m-science-ui);fill:var(--ink)}.v .t{font-size:25px;font-weight:700}.v .a{fill:var(--accent)}.v .c{fill:var(--cool)}
+.v .ground,.v .arc,.v .mark,.v .best{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linecap:round}.v .arc{stroke:var(--accent);stroke-width:4}.v .arc.o{stroke:var(--cool);stroke-width:3}.v .mark{stroke:var(--cool);stroke-width:2.5}.v .best{stroke:var(--ink);opacity:.62;stroke-width:2;stroke-dasharray:3 8}.v .ball{fill:var(--accent)}.v .old{fill:var(--accent);opacity:.38}
+.shows figcaption{margin-top:12px}.shows figcaption p{color:var(--brisingo-muted);font-size:17px}
+.ctl{display:flex;flex-wrap:wrap;align-items:center;gap:6px 24px;padding:4px 20px 14px;font-size:17px}.ctl label{display:flex;align-items:center;gap:14px;flex:1 1 260px}.ctl input{flex:1;min-width:90px;height:44px;margin:0;accent-color:var(--accent)}.ctl b{font-variant-numeric:tabular-nums}.ctl output{font-variant-numeric:tabular-nums}
+.ctl :is(button,input):focus-visible{outline-color:var(--ink)}
+.play{min-height:44px;min-width:7em;padding:6px 16px;border:1.5px solid var(--ink);border-radius:8px;background:none;color:var(--ink);font:600 17px/1.2 var(--m-science-ui);cursor:pointer}.play:hover{background:var(--soft)}
+.time{flex:1;height:6px;border-radius:3px;background:var(--soft);overflow:hidden}.time i{display:block;height:100%;width:0;background:var(--accent)}
+.sub{fill:var(--ink)!important}.said{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.fname{margin-bottom:8px;font-size:17px;color:var(--brisingo-muted)}
+.small{font-size:17px;color:var(--brisingo-muted);margin-top:28px}
+/* steps */
+.steps{list-style:none;display:grid;gap:clamp(48px,6vw,80px);margin-top:clamp(36px,4vw,52px)!important}.steps li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px clamp(32px,6vw,88px);align-items:center}.steps p{margin-top:10px;max-width:29em}.steps p+p{color:var(--brisingo-muted)}
+.ask{padding:22px 26px;border-radius:18px 18px 4px 18px;background:var(--brisingo-raised);justify-self:end;max-width:27em}.sheet{display:grid;grid-template-columns:1fr 1fr;border-radius:var(--brisingo-radius-md);overflow:hidden}.sheet .v{border-radius:0;box-shadow:none;padding:8px}
+.qs{display:grid;gap:12px}.qs div{display:grid;grid-template-columns:8em minmax(0,1fr);gap:4px 20px;padding-bottom:12px;border-bottom:1px solid var(--brisingo-line)}.qs div:last-child{border:0}.qs dt{color:var(--brisingo-muted)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px clamp(32px,6vw,96px);align-items:start}.two p{margin-top:14px}
+.facts{display:grid;gap:22px;margin-top:28px!important}.facts dt{font-weight:650;font-size:22px}
+.name{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px clamp(32px,6vw,88px);align-items:center}.name>.neck{width:min(100%,340px);justify-self:center}.name p{margin-top:14px;max-width:34em}
+.neck{display:block;height:auto}.neck .p{fill:var(--brisingo-ink)}.neck .l{fill:var(--brisingo-accent-2)}.neck.plain .l{fill:var(--brisingo-ink)}.ideas .neck.plate{width:104px}
+.ideas{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px clamp(28px,4vw,56px);margin-top:clamp(56px,7vw,96px)!important}.ideas .pic{display:grid;place-items:center start;height:210px}.ideas .neck{width:150px}.ideas img{width:auto;height:210px;max-width:100%;object-fit:contain;object-position:left;transform:translateX(-11%)}.ideas p{margin-top:6px;color:var(--brisingo-muted)}
+@media(max-width:1060px){.steps li{grid-template-columns:minmax(0,1fr)}.ask{justify-self:start}}
+@media(max-width:940px){.hero{padding-top:28px}.hero,.bar,.two{grid-template-columns:minmax(0,1fr)}.hero img{height:min(104vw,640px);min-height:0}.shows figure,.shows .wide{grid-column:span 12}.bar .br-code{min-width:0}}
+@media(max-width:700px){.name{grid-template-columns:minmax(0,1fr)}.name>.neck{width:200px;justify-self:start}.ideas{grid-template-columns:minmax(0,1fr)}.ideas li{display:grid;grid-template-columns:104px minmax(0,1fr);gap:20px;align-items:start}.ideas .pic{height:auto;place-items:start}.ideas .neck{width:88px}.ideas .neck.plate{width:60px}.ideas img{width:104px;height:auto}}
+@media(max-width:640px){.sheet{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:360px){.m-header nav{column-gap:10px}.m-header nav a{font-size:14px}}
+@media(max-width:480px){.m-header nav a:last-child{display:none}.qs div{grid-template-columns:minmax(0,1fr)}.ctl{padding-inline:14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.v{transition:none}}
+</style>
+</head>
+<body class="brisingo">
+<a class="m-skip" href="#main">Skip to the content</a>
+<header class="m-header sticky"><div class="m-wrap"><a class="m-logo" href="#main" aria-label="Brisingo, home"><svg viewBox="-1 2.9 446.5 98.6" width="446.5" height="98.6" aria-hidden="true"><path fill="var(--brisingo-ink)" d="M19.85 36.07L4.83 35.13C3.72 37.04 2.78 39.08 2.03 41.24C1.29 43.39 0.73 45.66 0.39 47.99C0.05 50.33 -0.07 52.75 0.04 55.19C0.15 57.63 0.5 60.11 1.08 62.56L17.55 49.16C17.39 48.05 17.31 46.92 17.32 45.79C17.34 44.67 17.44 43.54 17.64 42.43C17.83 41.32 18.12 40.23 18.49 39.16C18.86 38.1 19.31 37.06 19.85 36.07ZM19.04 54.4L2.68 67.72C3.75 70.48 5.13 73.18 6.83 75.75C8.52 78.31 10.52 80.74 12.8 82.95C15.08 85.17 17.64 87.18 20.44 88.92C23.23 90.65 26.26 92.12 29.46 93.25L28.63 64.71C27.57 64.16 26.55 63.52 25.6 62.79C24.65 62.07 23.76 61.26 22.95 60.38C22.13 59.51 21.39 58.56 20.74 57.56C20.09 56.56 19.52 55.5 19.04 54.4ZM33.69 66.57L34.51 94.74C38.59 95.7 42.86 96.14 47.21 96.02C51.55 95.89 55.96 95.2 60.28 93.92C64.6 92.64 68.83 90.77 72.81 88.35C76.8 85.92 80.54 82.93 83.88 79.45L50.64 63.13C49.43 64 48.14 64.74 46.77 65.33C45.41 65.93 43.99 66.38 42.53 66.67C41.08 66.97 39.59 67.11 38.11 67.09C36.62 67.08 35.14 66.9 33.69 66.57Z"/><path fill="var(--brisingo-accent-2)" d="M54.55 59.47L87.29 75.55C90.97 70.93 93.99 65.64 96.16 59.89C98.32 54.15 99.63 47.95 99.93 41.59C100.24 35.22 99.55 28.69 97.83 22.31C96.11 15.93 93.36 9.7 89.64 3.96L57.29 36.93C58.16 38.73 58.77 40.66 59.09 42.63C59.42 44.6 59.46 46.62 59.22 48.61C58.98 50.59 58.46 52.54 57.67 54.38C56.88 56.21 55.82 57.93 54.55 59.47Z"/><path fill="var(--brisingo-ink)" d="M166.01  49.75Q173.2  51.08  176.98  54.74Q180.75  58.4  180.75  63.81Q180.75  71.14  174.86  75.32Q168.96  79.5  158.42  79.5H126.36V75.61Q127.76  74.91  129.77  74.33Q131.78  73.74  134.7  73.23L135.65  28.53L126.36  26.33V22.07H159.32Q168.25  22.07  173.33  25.65Q178.42  29.24  178.42  35.44Q178.42  40.37  175.11  44.18Q171.79  47.98  166.01  49.75ZM146.97  77.29  141.96  72.28H161.4Q164.89  71.23  166.72  68.95Q168.55  66.67  168.55  63.35Q168.55  59.07  165.59  56.6Q162.62  54.14  157.54  54.14H145.92V46.92H158.86Q166.26  43.62  166.26  37.64Q166.26  33.71  163.68  31.52Q161.11  29.33  156.43  29.33H141.96L146.97  24.32ZM216.87  47.91Q208.69  46.48  200.98  48.95V47.35Q203.12  44.09  205.49  41.4Q207.86  38.72  210.59  36.39Q212.44  36.23  214.21  36.59Q215.98  36.96  217.52  37.95ZM185.5  79.5V76.03Q186.53  75.26  187.68  74.68Q188.83  74.1  190.34  73.64L191.22  47.4L186.33  40.38Q193.2  36.39  200.79  35.59L201.86  47.28V73.54L211.03  75.74V79.5ZM218.94  79.5V76.03Q220  75.32  221.19  74.71Q222.37  74.1  223.78  73.64L224.66  47.4L219.77  40.38Q223.27  38.32  227.14  37.08Q231.01  35.85  235.3  35.59V73.92L240.37  75.74V79.5ZM231.51  14.58Q233.54  16.38  234.97  18.85Q236.4  21.31  236.78  23.9Q235.16  25.89  232.62  27.37Q230.08  28.85  227.49  29.17Q225.51  27.56  224.05  25.04Q222.6  22.52  222.1  19.84Q223.9  17.91  226.36  16.45Q228.83  15  231.51  14.58ZM259.58  80.08Q256.21  80.08  252.38  79.54Q248.54  78.99  244.37  77.84L248.72  70.12Q252.7  71.42  256.47  72.15Q260.24  72.88  263.81  72.88Q265.18  72.88  266.53  72.75Q267.88  72.61  269.22  72.37L266.07  74.54Q267.54  73.47  268.47  72.14Q269.41  70.8  269.41  69.35Q269.41  67.74  267.65  66.53Q265.89  65.32  263.12  64.11Q260.34  62.9  257.26  61.52Q254.18  60.15  251.41  58.37Q248.64  56.59  246.88  54.09Q245.12  51.59  245.12  48.15Q245.12  42.21  250.35  38.97Q255.58  35.72  264.12  35.72Q267.17  35.72  270.59  36.12Q274.01  36.52  277.59  37.47L274.66  45.48Q270.72  44.11  266.98  43.51Q263.24  42.9  259.82  42.9Q258.56  42.9  257.28  42.97Q255.99  43.04  254.59  43.22L257.42  41.68Q256.05  42.6  255.45  43.83Q254.85  45.06  254.85  46.26Q254.85  47.92  256.61  49.26Q258.37  50.61  261.15  51.81Q263.92  53.02  267.01  54.37Q270.11  55.72  272.88  57.5Q275.65  59.28  277.41  61.72Q279.17  64.17  279.17  67.55Q279.17  73.42  273.78  76.75Q268.38  80.08  259.58  80.08ZM244.37  77.84  244.72  64.09H249.56L254.69  77.75ZM272.63  50.49  267.39  37.32  277.59  37.47  277.38  50.49ZM283.1  79.5V76.03Q284.16  75.32  285.34  74.71Q286.52  74.1  287.93  73.64L288.81  47.4L283.92  40.38Q287.42  38.32  291.29  37.08Q295.16  35.85  299.45  35.59V73.92L304.52  75.74V79.5ZM295.66  14.58Q297.69  16.38  299.12  18.85Q300.56  21.31  300.93  23.9Q299.31  25.89  296.77  27.37Q294.23  28.85  291.64  29.17Q289.66  27.56  288.2  25.04Q286.75  22.52  286.25  19.84Q288.05  17.91  290.52  16.45Q292.98  15  295.66  14.58ZM306.94  79.5V76.03Q307.92  75.36  309.05  74.75Q310.17  74.14  311.78  73.64L312.66  47.4L307.77  40.38Q314.64  36.39  322.23  35.59L323.3  46.28V73.92L328.37  75.74V79.5ZM333.11  79.5V76.03Q334.04  75.31  335.18  74.7Q336.33  74.1  337.89  73.64L338.82  48.34L349.41  43.25V73.92L354.62  75.74V79.5ZM322.62  48.3  322.34  46.54Q324.53  43.26  327.02  40.65Q329.51  38.03  332.34  35.96Q333.12  35.87  333.83  35.82Q334.55  35.77  335.19  35.77Q339.59  35.77  343.13  37.6Q346.66  39.43  349.41  43.25L338.82  48.34Q334.98  45.47  330.78  45.47Q326.65  45.47  322.62  48.3ZM375.38  97.44Q365.99  97.44  360.72  94.04Q355.46  90.64  355.21  84.55Q357.68  81.75  360.9  79.8Q364.12  77.86  368.06  76.85H369.44Q367.22  78.88  366.39  80.47Q365.57  82.06  365.57  83.44Q365.57  86.53  368.55  88.25Q371.53  89.96  377.15  89.96Q383.05  89.96  386.42  88.01Q389.8  86.06  389.8  82.69Q389.8  81.6  389.39  80.36Q388.98  79.12  388.14  78.15H366.5Q363.58  76.65  362.16  74.45Q360.75  72.26  360.75  70.24Q360.75  67.67  362.77  65.31Q364.78  62.96  368.39  61.8L368.28  69.28H389.41Q392.45  69.28  394.97  70.82Q397.49  72.37  398.99  75Q400.48  77.62  400.48  80.98Q400.48  85.87  397.27  89.58Q394.07  93.29  388.43  95.37Q382.79  97.44  375.38  97.44ZM376.51  64.45Q367.13  64.45  362.44  60.88Q357.74  57.3  357.74  50.65Q357.74  45.86  360.04  42.53Q362.33  39.2  366.81  37.45Q371.3  35.69  377.86  35.69Q387.18  35.69  391.93  39.24Q396.68  42.78  396.68  49.43Q396.68  54.13  394.34  57.52Q392.01  60.91  387.53  62.68Q383.05  64.45  376.51  64.45ZM377.06  57.9Q381.34  57.9  383.7  55.73Q386.06  53.56  386.06  49.78Q386.06  46.12  383.72  44.24Q381.38  42.36  377.06  42.36Q375.54  42.36  373.69  42.58Q371.84  42.81  370.26  43.27Q369.33  45.25  368.87  47.12Q368.42  49  368.42  50.34Q368.42  53.9  370.69  55.9Q372.96  57.9  377.06  57.9ZM390.39  40.36Q388.85  38.52  388.1  36.6Q387.34  34.69  387.34  33.26Q387.34  30.01  389.65  28.12Q391.95  26.23  395.86  26.23Q397.29  26.23  398.91  26.51Q400.53  26.8  402.42  27.48L401.49  34.21H392.38L391.47  40.36ZM422.28  80.45Q416.17  80.45  411.75  77.81Q407.33  75.18  404.96  70.28Q402.6  65.38  402.6  58.64Q402.6  51.6  405.12  46.45Q407.64  41.29  412.31  38.48Q416.97  35.68  423.31  35.68Q429.56  35.68  434.05  38.3Q438.54  40.93  440.98  45.73Q443.41  50.53  443.41  57.17Q443.41  64.36  440.84  69.59Q438.28  74.83  433.56  77.64Q428.85  80.45  422.28  80.45ZM422.97  73.55Q425.8  73.55  427.8  71.87Q429.8  70.19  430.86  66.71Q431.91  63.22  431.91  57.97Q431.91  52.91  430.85  49.62Q429.8  46.32  427.72  44.68Q425.64  43.04  422.54  43.04Q420.43  43.04  417.7  43.84Q414.97  44.65  410.89  46.26L417.52  41.78Q415.78  45.55  414.91  49.49Q414.05  53.43  414.05  58.26Q414.05  63.42  415.12  66.8Q416.2  70.19  418.19  71.87Q420.18  73.55  422.97  73.55Z"/></svg></a><nav aria-label="Main"><a href="#throw">What it makes</a><a href="#how">How it works</a><a href="#start">Get started</a><a href="https://github.com/mirloomstudios/brisingo">GitHub</a></nav><button class="m-icon" data-theme-button type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17Z" fill="currentColor"/></svg></button></div></header>
+<main id="main">
+<div class="m-wrap hero">
+  <div><h1>The same idea, from every side</h1><p class="lead">Figures, videos, slides and simulations for teaching and documentation sites, all with one look. Your coding agent makes them, and you check them.</p>
+    <div class="acts"><a class="m-button primary" href="#throw">See one idea in four visuals</a><a class="m-link" href="#how">How it works</a></div>
+    <p class="now">Brisingo is free and open source. <a class="m-link" href="https://github.com/mirloomstudios/brisingo">See the code on GitHub</a></p></div>
+  <figure><img class="br-on-light" src="/brand/brands/brisingo/images/brisingo-room-on-light.webp" srcset="/brand/brands/brisingo/images/brisingo-room-on-light-500.webp 500w, /brand/brands/brisingo/images/brisingo-room-on-light.webp 1000w" sizes="(max-width:940px) 92vw, 700px" width="1000" height="1050" alt="A stack of paper sheets in the shape of a solid, in a green room with a square, a triangular and a round opening that it fits through"><img class="br-on-dark" src="/brand/brands/brisingo/images/brisingo-room-on-dark.webp" srcset="/brand/brands/brisingo/images/brisingo-room-on-dark-500.webp 500w, /brand/brands/brisingo/images/brisingo-room-on-dark.webp 1000w" sizes="(max-width:940px) 92vw, 700px" width="1000" height="1050" alt="A stack of paper sheets in the shape of a solid, in a green room with a square, a triangular and a round opening that it fits through"></figure>
+</div>
+
+<section id="throw" class="band"><div class="m-wrap" id="looks" data-look="harbour">
+  <h2>One throw, four visuals</h2><p class="lead">They read their colours from one file in your project. Change the file, and your agent makes them again in the new colours.</p>
+  <div class="bar"><div><p id="picklabel">Colours of the project</p><div class="pick" role="group" aria-labelledby="picklabel"><button type="button" class="m-button" data-pick="harbour" aria-pressed="true"><span class="dots" data-look="harbour" aria-hidden="true"><i></i><i></i><i></i></span>Harbour</button><button type="button" class="m-button" data-pick="plum" aria-pressed="false"><span class="dots" data-look="plum" aria-hidden="true"><i></i><i></i><i></i></span>Plum</button><button type="button" class="m-button" data-pick="sand" aria-pressed="false"><span class="dots" data-look="sand" aria-hidden="true"><i></i><i></i><i></i></span>Sand</button></div></div>
+    <div><p class="fname"><code>visual-tokens.json</code></p><pre class="br-code" id="file" aria-live="polite"></pre></div></div>
+  <div class="shows">
+    <figure class="wide"><div class="v"><svg id="sim" viewBox="0 0 640 300" role="img" aria-label="A throw at the chosen angle, next to the longest throw"></svg><div class="ctl"><label for="angle">Angle <input id="angle" type="range" min="10" max="80" value="60"> <b id="deg"></b></label><output id="out" for="angle"></output></div></div><figcaption><h3>Simulation</h3><p>The reader tries it. Move the angle and find the longest throw.</p></figcaption></figure>
+    <figure><div class="v"><svg data-draw="figure" viewBox="0 0 480 300" role="img" aria-label="A throw at 45 degrees: 2.5 metres high and 10.2 metres far"></svg></div><figcaption><h3>Figure</h3><p>A sharp drawing on the page, still or moving.</p></figcaption></figure>
+    <figure><div class="v"><svg id="film" viewBox="0 0 480 300" role="img" aria-label="A short film of the throw, with subtitles"></svg><p class="said" id="said" aria-live="polite"></p><div class="ctl"><button type="button" class="play" id="play">Play</button><span class="time" aria-hidden="true"><i id="bar"></i></span></div></div><figcaption><h3>Video</h3><p>Told by a voice, with subtitles. Here it has no sound.</p></figcaption></figure>
+    <figure class="wide"><div class="v"><svg data-draw="slide" viewBox="0 0 640 360" role="img" aria-label="A slide with the question Which throw goes furthest? Throws at 30 and 60 degrees land in the same place, and 45 degrees goes further."></svg></div><figcaption><h3>Slide</h3><p>For a talk or a lesson. Slides can hold moving figures and simulations, and work without internet.</p></figcaption></figure>
+  </div>
+  <p class="small">These four are sketches made for this page, and the three projects are made up. The ball leaves the ground at 10 metres per second, without air.</p>
+</div></section>
+
+<section id="how"><div class="m-wrap">
+  <h2>You ask, your agent draws, you look</h2>
+  <ol class="steps">
+    <li><div><h3>1. Choose the look once</h3><p>Your coding agent asks a few questions and writes the answers to your project. It shows you a sample in light and dark.</p><p>Every visual after that starts from the same choices.</p></div>
+      <dl class="qs"><div><dt>For whom?</dt><dd>Students in their last year of school</dd></div><div><dt>Colours?</dt><dd>Blue for what matters, orange beside it</dd></div><div><dt>Subject?</dt><dd>Physics, forces and motion</dd></div><div><dt>Voice?</dt><dd>British, calm, a little slower</dd></div></dl></li>
+    <li><div><h3>2. Ask for a visual</h3><p>In your own words, in the agent you already use, such as Claude Code, Codex or Copilot.</p><p>Brisingo gives the agent the instructions, the building blocks and ready-made examples to start from.</p></div>
+      <p class="ask">Make a figure of throws at 30, 45 and 60 degrees. Which one goes furthest?</p></li>
+    <li><div><h3>3. Look before you publish</h3><p>Each visual comes with a sheet that shows it in light and dark, so you see at once what is hard to read.</p><p>Brisingo checks the colours, fonts and motion of figures for you. It can’t tell whether your subject is right. That stays with you.</p></div>
+      <div class="sheet"><div class="v" data-theme="light" data-look="harbour"><svg data-draw="compare" viewBox="0 0 380 250" role="img" aria-label="The figure on a light page: throws at 30, 45 and 60 degrees. 45 degrees goes furthest."></svg></div><div class="v" data-theme="dark" data-look="harbour"><svg data-draw="compare" viewBox="0 0 380 250" role="img" aria-label="The same figure on a dark page"></svg></div></div></li>
+  </ol>
+</div></section>
+
+<section id="start" class="band"><div class="m-wrap two">
+  <div><h2>Get started</h2><p>Run this in the folder of your website.</p>
+    <pre class="br-code" style="margin-top:24px">npm install --save-dev brisingo
+npx brisingo init
+npx brisingo setup
+npx brisingo doctor</pre>
+    <p>Then ask your agent to set up the look.</p><p class="br-muted"><code>doctor</code> tells you what is still missing.</p></div>
+  <dl class="facts"><div><dt>What you need</dt><dd>Node 20 or newer, and Microsoft Edge or Google Chrome.</dd></div>
+    <div><dt>Only for videos</dt><dd>Python 3.10 to 3.13, and about 350 MB for the voices.</dd></div>
+    <div><dt>The voices run on your own computer</dt><dd>No account and no costs, and you may publish the sound.</dd></div>
+    <div><dt>Everything stays in your project</dt><dd>The visuals, their sources and your own templates are files in your repository.</dd></div></dl>
+</div></section>
+
+<section id="name"><div class="m-wrap"><div class="name">
+  <svg class="neck " viewBox="-1 2.9 102 94.2" role="img" aria-label="The Brisingo logo, a necklace of plates that open like pages. The last plate is orange."><path class="p" d="M19.85 36.07L4.83 35.13C3.72 37.04 2.78 39.08 2.03 41.24C1.29 43.39 0.73 45.66 0.39 47.99C0.05 50.33 -0.07 52.75 0.04 55.19C0.15 57.63 0.5 60.11 1.08 62.56L17.55 49.16C17.39 48.05 17.31 46.92 17.32 45.79C17.34 44.67 17.44 43.54 17.64 42.43C17.83 41.32 18.12 40.23 18.49 39.16C18.86 38.1 19.31 37.06 19.85 36.07ZM19.04 54.4L2.68 67.72C3.75 70.48 5.13 73.18 6.83 75.75C8.52 78.31 10.52 80.74 12.8 82.95C15.08 85.17 17.64 87.18 20.44 88.92C23.23 90.65 26.26 92.12 29.46 93.25L28.63 64.71C27.57 64.16 26.55 63.52 25.6 62.79C24.65 62.07 23.76 61.26 22.95 60.38C22.13 59.51 21.39 58.56 20.74 57.56C20.09 56.56 19.52 55.5 19.04 54.4ZM33.69 66.57L34.51 94.74C38.59 95.7 42.86 96.14 47.21 96.02C51.55 95.89 55.96 95.2 60.28 93.92C64.6 92.64 68.83 90.77 72.81 88.35C76.8 85.92 80.54 82.93 83.88 79.45L50.64 63.13C49.43 64 48.14 64.74 46.77 65.33C45.41 65.93 43.99 66.38 42.53 66.67C41.08 66.97 39.59 67.11 38.11 67.09C36.62 67.08 35.14 66.9 33.69 66.57Z"/><path class="l" d="M54.55 59.47L87.29 75.55C90.97 70.93 93.99 65.64 96.16 59.89C98.32 54.15 99.63 47.95 99.93 41.59C100.24 35.22 99.55 28.69 97.83 22.31C96.11 15.93 93.36 9.7 89.64 3.96L57.29 36.93C58.16 38.73 58.77 40.66 59.09 42.63C59.42 44.6 59.46 46.62 59.22 48.61C58.98 50.59 58.46 52.54 57.67 54.38C56.88 56.21 55.82 57.93 54.55 59.47Z"/></svg>
+  <div><h2>Why Brisingo?</h2>
+  <p><strong>Brísingamen</strong> is the shining necklace of the goddess Freyja in Norse mythology. <strong>Brísingr</strong> is an old poetic word for fire.</p>
+  <p>Brisingo is our short form of the two. Say <span style="white-space:nowrap">“bri-SING-o”.</span></p></div></div>
+  <ul class="ideas">
+    <li><div class="pic"><svg class="neck plain" viewBox="-1 2.9 102 94.2" aria-hidden="true"><path class="p" d="M19.85 36.07L4.83 35.13C3.72 37.04 2.78 39.08 2.03 41.24C1.29 43.39 0.73 45.66 0.39 47.99C0.05 50.33 -0.07 52.75 0.04 55.19C0.15 57.63 0.5 60.11 1.08 62.56L17.55 49.16C17.39 48.05 17.31 46.92 17.32 45.79C17.34 44.67 17.44 43.54 17.64 42.43C17.83 41.32 18.12 40.23 18.49 39.16C18.86 38.1 19.31 37.06 19.85 36.07ZM19.04 54.4L2.68 67.72C3.75 70.48 5.13 73.18 6.83 75.75C8.52 78.31 10.52 80.74 12.8 82.95C15.08 85.17 17.64 87.18 20.44 88.92C23.23 90.65 26.26 92.12 29.46 93.25L28.63 64.71C27.57 64.16 26.55 63.52 25.6 62.79C24.65 62.07 23.76 61.26 22.95 60.38C22.13 59.51 21.39 58.56 20.74 57.56C20.09 56.56 19.52 55.5 19.04 54.4ZM33.69 66.57L34.51 94.74C38.59 95.7 42.86 96.14 47.21 96.02C51.55 95.89 55.96 95.2 60.28 93.92C64.6 92.64 68.83 90.77 72.81 88.35C76.8 85.92 80.54 82.93 83.88 79.45L50.64 63.13C49.43 64 48.14 64.74 46.77 65.33C45.41 65.93 43.99 66.38 42.53 66.67C41.08 66.97 39.59 67.11 38.11 67.09C36.62 67.08 35.14 66.9 33.69 66.57Z"/><path class="l" d="M54.55 59.47L87.29 75.55C90.97 70.93 93.99 65.64 96.16 59.89C98.32 54.15 99.63 47.95 99.93 41.59C100.24 35.22 99.55 28.69 97.83 22.31C96.11 15.93 93.36 9.7 89.64 3.96L57.29 36.93C58.16 38.73 58.77 40.66 59.09 42.63C59.42 44.6 59.46 46.62 59.22 48.61C58.98 50.59 58.46 52.54 57.67 54.38C56.88 56.21 55.82 57.93 54.55 59.47Z"/></svg></div><div><h3>The necklace</h3><p>A necklace is made of separate pieces that belong together. So are your visuals: each one stands alone, and all of them share one look.</p></div></li>
+    <li><div class="pic"><img class="br-on-light" src="/brand/brands/brisingo/images/brisingo-flipbook-on-light.webp" srcset="/brand/brands/brisingo/images/brisingo-flipbook-on-light-650.webp 650w, /brand/brands/brisingo/images/brisingo-flipbook-on-light.webp 1300w" sizes="(max-width:700px) 120px, 380px" width="1300" height="1000" loading="lazy" alt="An open paper flipbook. An orange ball jumps across the pages."><img class="br-on-dark" src="/brand/brands/brisingo/images/brisingo-flipbook-on-dark.webp" srcset="/brand/brands/brisingo/images/brisingo-flipbook-on-dark-650.webp 650w, /brand/brands/brisingo/images/brisingo-flipbook-on-dark.webp 1300w" sizes="(max-width:700px) 120px, 380px" width="1300" height="1000" loading="lazy" alt="An open paper flipbook. An orange ball jumps across the pages."></div><div><h3>The pages</h3><p>The pieces open like the pages of a flipbook. That is how still drawings start to move, and movement often explains what a still drawing can’t.</p></div></li>
+    <li><div class="pic"><svg class="neck plate" viewBox="51 2.9 50 73.7" aria-hidden="true"><path class="l" d="M54.55 59.47L87.29 75.55C90.97 70.93 93.99 65.64 96.16 59.89C98.32 54.15 99.63 47.95 99.93 41.59C100.24 35.22 99.55 28.69 97.83 22.31C96.11 15.93 93.36 9.7 89.64 3.96L57.29 36.93C58.16 38.73 58.77 40.66 59.09 42.63C59.42 44.6 59.46 46.62 59.22 48.61C58.98 50.59 58.46 52.54 57.67 54.38C56.88 56.21 55.82 57.93 54.55 59.47Z"/></svg></div><div><h3>The fire</h3><p>The last piece of the necklace is lit. It stands for the moment when you see how something works.</p></div></li>
+  </ul>
+</div></section>
+</main>
+<footer class="m-footer"><div class="m-wrap"><span class="m-credit"><svg viewBox="199 186 114 140" aria-hidden="true"><path class="g" d="M199 186H220V326H199V292.5H200.5V264.5H199Z"/><path class="s" d="M313 186H292V326H313V292.5H311.5V264.5H313Z"/><path class="s" d="M313 186H292Q245.5 246.5 199 263V294Q256 262 313 186Z"/><path class="g" d="M199 186H220Q266.5 246.5 313 263V294Q256 262 199 186Z"/></svg><span>A <a class="m-link" href="https://mirloomstudios.com/">Mirloom Studios</a> project</span></span><span>© 2026 Brisingo</span></div></footer>
+<script>
+{
+  const $ = (s) => document.querySelectorAll(s), id = (s) => document.getElementById(s);
+  // A throw from the ground, without air: speed 10 m/s, gravity 9.81 m/s².
+  const V = 10, G = 9.81, rad = (d) => d * Math.PI / 180, r1 = (v) => v.toFixed(1);
+  const flight = (d) => { const vx = V * Math.cos(rad(d)), vy = V * Math.sin(rad(d)), T = 2 * vy / G; return { T, far: vx * T, high: vy * vy / (2 * G), at: (t) => [vx * t, vy * t - G * t * t / 2] }; };
+  const view = (x0, y0, s) => ([x, y]) => [x0 + x * s, y0 - y * s];
+  // The path of a throw is a parabola, so one quadratic curve draws it exactly.
+  const arc = (d, P, c) => { const f = flight(d), [a, b] = [P([0, 0]), P([f.far, 0])], m = P([f.far / 2, 2 * f.high]); return '<path class="' + c + '" d="M' + a.map(r1) + 'Q' + m.map(r1) + ' ' + b.map(r1) + '"/>'; };
+  const dot = (p, r, c) => '<circle class="' + c + '" cx="' + r1(p[0]) + '" cy="' + r1(p[1]) + '" r="' + r + '"/>';
+  const text = (x, y, t, c = '', a = 'start') => '<text x="' + x + '" y="' + y + '" class="' + c + '" text-anchor="' + a + '">' + t + '</text>';
+  const ground = (o) => '<path class="ground" d="M' + (o.x - 20) + ' ' + o.g + 'H' + (o.w - o.x + 20) + '"/>';
+  // Every drawing has a wide and a narrow layout, so its text stays readable in small frames. x and g: where the ball starts. s: pixels per metre.
+  const SIZE = {
+    sim: [{ w: 640, h: 300, x: 50, g: 268, s: 47 }, { w: 380, h: 236, x: 30, g: 208, s: 31 }],
+    figure: [{ w: 480, h: 300, x: 46, g: 226, s: 38 }, { w: 380, h: 270, x: 30, g: 196, s: 31 }],
+    film: [{ w: 480, h: 300, x: 46, g: 212, s: 38 }, { w: 380, h: 250, x: 30, g: 178, s: 31 }],
+    compare: [{ w: 640, h: 330, x: 70, g: 260, s: 46 }, { w: 380, h: 250, x: 30, g: 190, s: 31 }],
+    slide: [{ w: 640, h: 360, x: 70, g: 312, s: 46 }, { w: 380, h: 300, x: 30, g: 250, s: 31 }],
+  };
+  const small = matchMedia('(max-width: 640px)');
+  const put = (e, kind, fn) => { const o = SIZE[kind][small.matches || e.closest('.sheet') ? 1 : 0]; e.setAttribute('viewBox', '0 0 ' + o.w + ' ' + o.h); e.innerHTML = fn(o, view(o.x, o.g, o.s)); };
+  // Three throws. The slide and the figure in step 3 share them.
+  const three = (o, P) => {
+    const land = (d) => P([flight(d).far, 0]), peak = (d) => P(flight(d).at(flight(d).T / 2));
+    return ground(o) + arc(30, P, 'arc o') + arc(60, P, 'arc o') + arc(45, P, 'arc') + dot(land(30), 8, 'c') + dot(land(45), 9, 'ball')
+      + text(peak(60)[0], peak(60)[1] - 12, '60°', 'c', 'middle') + text(peak(45)[0] + (o.w > 400 ? 14 : 4), peak(45)[1] - 12, '45°', 'a', 'middle') + text(peak(30)[0], peak(30)[1] + 28, '30°', 'c', 'middle');
+  };
+  const draw = {
+    compare: (o, P) => three(o, P) + text(o.w / 2, o.g + 38, '45° goes furthest: ' + r1(flight(45).far) + ' m', '', 'middle'),
+    figure(o, P) {
+      const f = flight(45), top = P(f.at(f.T / 2)), x1 = P([f.far, 0])[0], x0 = o.x, y = o.g; let s = ground(o) + arc(45, P, 'arc');
+      for (let i = 1; i < 8; i++) s += dot(P(f.at(f.T * i / 8)), 7, 'ball');
+      s += '<path class="mark" d="M' + [top[0], top[1] + 16].map(r1) + 'V' + (y - 8) + 'M' + x0 + ' ' + (y + 26) + 'H' + r1(x1) + 'M' + (x0 + 8) + ' ' + (y + 20) + 'l-8 6l8 6M' + r1(x1 - 8) + ' ' + (y + 20) + 'l8 6l-8 6M' + (x0 + 46) + ' ' + y + 'a46 46 0 0 0-13.5-32.5"/>';
+      return s + text(x0 + 54, y - 14, '45°', 'c') + text(top[0] + 12, y - 34, r1(f.high) + (o.w > 400 ? ' m high' : ' m'), 'c') + text((x0 + x1) / 2, y + 54, r1(f.far) + ' m far', 'c', 'middle') + text(top[0], top[1] - 40, 'Equal times between the dots', '', 'middle');
+    },
+    slide(o, P) {
+      const x = o.w > 400 ? 36 : 20;
+      return text(x, o.w > 400 ? 54 : 44, 'Which throw goes furthest?', 't') + three(o, P) + text(x, o.g + 32, '30° and 60° land in the same place.');
+    },
+  };
+  // Simulation
+  const angle = id('angle');
+  const sim = () => {
+    const d = +angle.value, f = flight(d); id('deg').textContent = d + '°'; angle.setAttribute('aria-valuetext', d + ' degrees');
+    put(id('sim'), 'sim', (o, P) => ground(o) + arc(45, P, 'best') + arc(d, P, 'arc') + dot(P([0, 0]), 6, 'old') + dot(P([f.far, 0]), 11, 'ball') + (d === 45 ? text(o.w - 20, 34, 'This is the longest throw.', 'a', 'end') : text(o.w - 20, 34, 'Dotted: the longest throw', '', 'end')));
+    id('out').textContent = r1(f.far) + ' m far, ' + r1(f.high) + ' m high';
+  };
+  angle.addEventListener('input', sim);
+  // Video: it only moves after a click
+  const LEN = 7, lines = [[0, 'A ball leaves the ground at 45 degrees.'], [2.4, 'It rises, slows down, and falls again.'], [4.9, 'It lands ten metres further on.']], play = id('play'); let now = 0, last = 0, on = false;
+  const frame = () => {
+    // Before the first click it shows a still from halfway.
+    const f = flight(45), t = on || now ? now : 3.2, k = Math.min(1, Math.max(0, (t - 1) / 4.4)), line = lines.filter((l) => l[0] <= t).pop()[1];
+    if (on && id('said').textContent !== line) id('said').textContent = line;
+    put(id('film'), 'film', (o, P) => { let s = ground(o); for (let i = 0; i < 12; i++) if (i / 12 < k) s += dot(P(f.at(f.T * i / 12)), 5, 'old'); return s + dot(P(f.at(f.T * k)), 11, 'ball') + text(o.w / 2, o.g + 50, line, 'sub', 'middle'); });
+    id('bar').style.width = now / LEN * 100 + '%';
+  };
+  const run = (t) => { if (!on) return; now = Math.min(LEN, now + Math.max(0, t - last) / 1000); last = t; frame(); if (now >= LEN) { on = false; play.textContent = 'Play again'; } else requestAnimationFrame(run); };
+  play.addEventListener('click', () => { on = !on; if (on) { if (now >= LEN) now = 0; last = performance.now(); requestAnimationFrame(run); } play.textContent = on ? 'Pause' : 'Play'; });
+  const all = () => { $('[data-draw]').forEach((e) => put(e, e.dataset.draw, draw[e.dataset.draw])); sim(); frame(); };
+  small.addEventListener('change', all); all();
+  // The look of the project: one choice changes the file and every visual
+  const looks = id('looks'), file = () => { const c = getComputedStyle(looks), v = (n) => c.getPropertyValue('--' + n).trim(); id('file').textContent = '"ink": "' + v('ink') + '",\n"accent": "' + v('accent') + '",\n"' + (looks.dataset.look === 'harbour' ? 'warm' : 'cool') + '": "' + v('cool') + '"'; };
+  $('[data-pick]').forEach((b) => b.addEventListener('click', () => { looks.dataset.look = b.dataset.pick; $('[data-pick]').forEach((o) => o.setAttribute('aria-pressed', String(o === b))); file(); }));
+  new MutationObserver(file).observe(document.documentElement, { attributeFilter: ['data-theme'] }); file();
+}
+</script>
+</body>
+</html>
