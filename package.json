@@ -1,6 +1,6 @@
 {
   "name": "brisingo",
-  "version": "0.9.0",
+  "version": "0.10.0",
   "publishConfig": {
     "registry": "https://registry.npmjs.org/",
     "access": "public"
@@ -15,6 +15,8 @@
     "type": "git",
     "url": "git+https://github.com/mirloomstudios/brisingo.git"
   },
+  "homepage": "https://brisingo.mirloomstudios.com",
+  "bugs": "https://github.com/mirloomstudios/brisingo/issues",
   "bin": {
     "brisingo": "bin/brisingo.mjs"
   },
@@ -43,7 +45,7 @@
     "playwright-core": ">=1.40.0"
   },
   "devDependencies": {
-    "katex": "^0.16.0",
+    "katex": "^0.19.5",
     "playwright-core": "^1.65.1"
   }
 }

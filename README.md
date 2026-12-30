@@ -216,12 +216,12 @@ Add `npx brisingo check-figures` to CI. The other labs need a browser, and video
 ## Releasing (maintainers)
 
 1. Change the package, run `npm ci` once and `npm test` (it needs Edge or Chrome; GitHub runs the same tests on Windows and Linux). Then try it in a project with `npm install <path-to-clone>`, run the sheets and look at them.
-2. Bump `version` in `package.json` (`npm version X.Y.Z`), push the commit and the tag `vX.Y.Z`. The Publish workflow (`.github/workflows/publish.yml`) publishes it to npm; it can also be started by hand from the Actions tab.
+2. Bump `version` in `package.json` (`npm version X.Y.Z`), push the commit and the tag `vX.Y.Z`. The Publish workflow (`.github/workflows/publish.yml`) runs the tests and publishes it to npm; a version that is already there is skipped. It can also be started by hand from the Actions tab.
 3. In each project: `npm install --save-dev brisingo@X.Y.Z`, `npx brisingo update`, re-render.
 
 The workflow uses npm trusted publishing, so the repository holds no npm token. Set it up once:
 
-- npm has to know the package before you can add a trusted publisher. So publish the first version by hand, from a clean checkout of the tag: `npm login`, then `npm publish`.
+- npm has to know the package before you can add a trusted publisher. So publish the first version by hand, from a clean checkout of `main`: `npm login`, then `npm publish`. Push its tag after that.
 - Then, in the package's settings on npmjs.com, add a trusted publisher: GitHub Actions, this repository, workflow `publish.yml`, and allow `npm publish`.
 
 Text files are stored and checked out with LF (`.gitattributes`), so the installed files are the same on Windows and Linux.
