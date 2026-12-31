@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.10.1
+
+- The README links to the [Brisingo page](https://brisingo.mirloomstudios.com), and the package has keywords, so it is easier to find on npm.
+- The first version published by the Publish workflow. The labs are the same as in 0.10.0.
+
 ## 0.10.0
 
 The first version on npm.
