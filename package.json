@@ -1,11 +1,25 @@
 {
   "name": "brisingo",
-  "version": "0.10.0",
+  "version": "0.10.1",
   "publishConfig": {
     "registry": "https://registry.npmjs.org/",
     "access": "public"
   },
   "description": "Brisingo: video, slide, figure and sim labs: narrated explainer videos, slide decks, SVG figures, scenes and interactive simulations in one visual language, with the agent instructions to make them.",
+  "keywords": [
+    "svg",
+    "figures",
+    "diagrams",
+    "explainer-video",
+    "narration",
+    "text-to-speech",
+    "slides",
+    "revealjs",
+    "simulation",
+    "education",
+    "documentation",
+    "coding-agent"
+  ],
   "type": "module",
   "scripts": {
     "test": "node --test \"tests/*.test.mjs\""
