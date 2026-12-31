@@ -2,6 +2,8 @@
 
 **See what it makes: [brisingo.mirloomstudios.com](https://brisingo.mirloomstudios.com)**
 
+Brisingo is a project of [Mirloom Studios](https://mirloomstudios.com/), an independent studio in Belgium.
+
 Four labs that make the visuals of a teaching or documentation site in one visual language, together with the agent instructions to make them well:
 
 | Lab | Makes | Review command |
