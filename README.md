@@ -2,7 +2,9 @@
 
 **See what it makes: [brisingo.mirloomstudios.com](https://brisingo.mirloomstudios.com)**
 
-Four labs that make the visuals of a teaching or documentation site in one visual language, together with the agent instructions to make them well:
+Brisingo is a project of [Mirloom Studios](https://mirloomstudios.com/), an independent studio in Belgium.
+
+Four labs that make the visuals for lessons, talks and documentation in one visual language, together with the agent instructions to make them well. You add Brisingo to a project, such as a website, a course or an empty folder, and your coding agent uses it there:
 
 | Lab | Makes | Review command |
 |---|---|---|
@@ -22,7 +24,7 @@ Every lab reads the same project tokens (palette, opacities, font sizes, strokes
 
 ## Quick start
 
-From the site folder (the one with `package.json`):
+In a terminal, from the folder of your project (the one with `package.json`, if it has one):
 
 ```
 npm install --save-dev brisingo
