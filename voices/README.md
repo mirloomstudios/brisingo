@@ -40,7 +40,7 @@ The authors also note that voices work best on passages of about 100 to 200 toke
 The male voices grade lower than the female ones, in both accents. Samples for the other voices and languages are not included; their grades are mostly C or D (French `ff_siwis` is B-). Hear any voice with your own text:
 
 ```
-npx brisingo setup                                   # downloads the models once
+npx brisingo setup                                   # once: the Python packages; the first --try downloads the voices
 npx brisingo voices                                  # every voice, by language
 npx brisingo voices --try bf_emma --text "Your own sentence."
 npx brisingo voices --set bf_emma --rate -5%         # a negative rate is slower

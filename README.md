@@ -20,7 +20,7 @@ Every lab reads the same project tokens (palette, opacities, font sizes, strokes
 - Node 20 or newer, npm
 - Python 3.10 to 3.13, for the voices and contact sheets of videos (the labs make their own venv)
 - Microsoft Edge or Google Chrome (driven by playwright, no browser download)
-- About 350 MB for the Kokoro voice models (downloaded by `setup`, never committed)
+- About 350 MB for the Kokoro voice models (downloaded with your first video, never committed)
 
 ## Quick start
 
@@ -29,7 +29,7 @@ Open a terminal in the folder of your project: your figures, videos and decks go
 ```
 npm install --save-dev brisingo
 npx brisingo init      # asks for the brand and the voice, writes the project files
-npx brisingo setup     # venv, Python packages, voice models; checks Node and the browser
+npx brisingo setup     # venv and Python packages for videos; checks Node and the browser
 npx brisingo doctor    # checks everything; says what is still to do
 ```
 
@@ -196,7 +196,7 @@ Run from the folder with `labs.config.json`.
 | `init` | Create the config and the project files |
 | `guide [topic]` | Print the instructions for an agent, filled in for this project; without a topic: the list |
 | `agent-files add\|remove [--force]` | Keep copies of the instructions in the project, or take them out |
-| `setup [--check]` | Install the venv, Python packages and voice models; check Node and the browser |
+| `setup [--check] [--models]` | Install the venv and Python packages; check Node and the browser. `--models` also downloads the voices, for example before you go offline |
 | `doctor` | Check config, setup, look, assets and agent files (changes nothing) |
 | `voices [--try V] [--set V] [--rate R]` | List, hear or choose the voice |
 | `style` | Style sample of the tokens, light and dark |

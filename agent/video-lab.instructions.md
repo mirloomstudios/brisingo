@@ -51,7 +51,7 @@ Do not read `engine.js`, `kit.js`, `player.js` or an old `scenes.js` in full: gr
 
 ### Voice and licensing
 
-- The project voice ({{video.voice}}, rate {{video.rate}}) is set in `video` in `labs.config.json`: `npx brisingo voices` lists the Kokoro voices, `--try <voice>` writes a sample, `--set <voice>` and `--rate` change it. The footer brand ({{brand}}) is `brand` there. Kokoro voices (`kokoro:<id>`) are fully offline: Kokoro-82M (Apache-2.0) run through kokoro-onnx (MIT). Models live in `{{work}}/video/models/` (gitignored; `npx brisingo setup` downloads them from the kokoro-onnx `model-files-v1.0` release).
+- The project voice ({{video.voice}}, rate {{video.rate}}) is set in `video` in `labs.config.json`: `npx brisingo voices` lists the Kokoro voices, `--try <voice>` writes a sample, `--set <voice>` and `--rate` change it. The footer brand ({{brand}}) is `brand` there. Kokoro voices (`kokoro:<id>`) are fully offline: Kokoro-82M (Apache-2.0) run through kokoro-onnx (MIT). Models live in `{{work}}/video/models/` (gitignored; the first video downloads them, about 350 MB, from the kokoro-onnx `model-files-v1.0` release).
 - `*Neural` voices (edge-tts) use an unofficial online client of Microsoft's Edge service and carry no licence for publishing the audio. Drafts only, never a published video.
 - Windows SAPI voices (Hazel etc.): drafts only (quality).
 - Piper voices: the licence differs per voice; check the model card before use.

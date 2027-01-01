@@ -15,6 +15,7 @@ import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, renameS
 import { basename, dirname, join, relative, resolve, sep } from 'path';
 import { createInterface } from 'readline/promises';
 import { fileURLToPath } from 'url';
+import { downloadModels, modelDir } from './models.mjs';
 import { checkStyle, shapeOf, styleFolder, styleFont, styleNames } from './style.mjs';
 
 const TOOL = dirname(fileURLToPath(import.meta.url));
@@ -280,7 +281,7 @@ async function agentFiles() {
 
 // ---------------------------------------------------------------- voices
 async function voiceList(ctx) {
-  const bin = join(ctx.WORK, 'video', 'models', 'voices-v1.0.bin');
+  const bin = join(modelDir(ctx.WORK), 'voices-v1.0.bin');
   if (!existsSync(bin)) return null;
   const { labsPython } = await import('./env.mjs');
   const r = spawnSync(labsPython(), ['-c', 'import sys, numpy as np; print("\\n".join(sorted(np.load(sys.argv[1]).files)))', bin], { encoding: 'utf8' });
@@ -289,14 +290,19 @@ async function voiceList(ctx) {
 
 async function voices() {
   const ctx = await context();
-  const list = await voiceList(ctx);
+  let list = await voiceList(ctx);
   const current = ctx.config.video?.voice ?? '';
 
   const tryVoice = opt('--try');
   if (tryVoice) {
     const id = kokoroId(normVoice(tryVoice));
     if (!normVoice(tryVoice).startsWith('kokoro:')) fail('--try works with Kokoro voices (for example bm_george).');
-    if (!list) fail('Kokoro models missing. Run npx brisingo setup first.');
+    const { venvPython } = await import('./env.mjs');
+    if (!venvPython()) fail('Hearing a voice needs Python packages. Run npx brisingo setup first.');
+    const failed = await downloadModels(modelDir(ctx.WORK));
+    if (failed.length) fail(failed.join('\n'));
+    list = await voiceList(ctx);
+    if (!list) fail('The voices could not be read. Run npx brisingo setup.');
     if (!list.includes(id)) fail(`Unknown voice ${id}. Run npx brisingo voices for the list.`);
     const { labsPython } = await import('./env.mjs');
     const out = join(ctx.WORK, 'video', 'out', 'voices');
@@ -306,7 +312,7 @@ async function voices() {
     const text = opt('--text') ?? 'Welcome. In this short video we look at how it works, step by step, and why it matters.';
     writeFileSync(jobs, JSON.stringify([{ text, out: wav }]));
     const rate = opt('--rate') ?? ctx.config.video?.rate ?? '+0%';
-    const r = spawnSync(labsPython(), [join(TOOL, 'video', 'tts-kokoro.py'), jobs, id, rate, join(ctx.WORK, 'video', 'models'), langOf(id)], { stdio: 'inherit' });
+    const r = spawnSync(labsPython(), [join(TOOL, 'video', 'tts-kokoro.py'), jobs, id, rate, modelDir(ctx.WORK), langOf(id)], { stdio: 'inherit' });
     if (r.status !== 0) process.exit(1);
     console.log(`Listen: ${wav}`);
     return;
@@ -338,7 +344,7 @@ async function voices() {
 
   console.log(`Current voice: ${current || '(none)'}, rate ${ctx.config.video?.rate ?? '+0%'}`);
   if (!list) {
-    console.log(`Kokoro models not downloaded yet (npx brisingo setup). Good English voices: ${SUGGESTED.join(', ')}.`);
+    console.log(`The voices are not downloaded yet: the first video or --try does that. Good English voices: ${SUGGESTED.join(', ')}.`);
     return;
   }
   const byLang = {};
@@ -448,7 +454,7 @@ async function init() {
 
   console.log(`
 Your turn:
-  1. npx brisingo setup             (venv, Python packages, voice models; checks Node and the browser)
+  1. npx brisingo setup             (venv and Python packages for videos; checks Node and the browser)
   2. Check the paths in labs.config.json (figures, scenes, sims, lessons) and gitignore ${posix(relative(cwd, paths.videoScenesOut))}/.
   3. Ask your agent to "set up the Brisingo look": it asks a few questions, edits ${posix(relative(cwd, paths.tokens))},
      checks the result with npx brisingo style and fills in the TODOs in the two *.project.instructions.md files.

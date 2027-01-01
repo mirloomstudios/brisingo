@@ -10,8 +10,8 @@
 //   --fps N                                               frame rate (default 30)
 //
 // The voice, rate and Kokoro language come from "video" in labs.config.json (brisingo voices), then narration.json.
-// Needs (all installed by `brisingo setup`): the labs venv (kokoro-onnx, imageio-ffmpeg, pillow, edge-tts), the Kokoro models in <work>/video/models,
-// and Microsoft Edge or Chrome (playwright-core drives it). Windows SAPI voices and internet edge-tts voices are drafts only.
+// Needs the labs venv (kokoro-onnx, imageio-ffmpeg, pillow, edge-tts), installed by `brisingo setup`, the Kokoro models in <work>/video/models
+// (downloaded here the first time), and Microsoft Edge or Chrome (playwright-core drives it). Windows SAPI voices and internet edge-tts voices are drafts only.
 // ffmpeg comes from the python package imageio-ffmpeg, or set FFMPEG=path.
 // Pipeline: narration -> TTS per line (cached) -> timeline from measured audio lengths -> audio track
 //           -> a local static server -> headless browser renders window.renderAt(T) frame by frame -> ffmpeg.
@@ -25,6 +25,7 @@ import { join, resolve, normalize, extname, sep } from 'path';
 import { fileURLToPath } from 'url';
 import { labsPython } from '../env.mjs';
 import { PROJECT, WORK, BRAND, TAGLINE, config, paths } from '../config.mjs';
+import { downloadModels, modelDir as modelsIn } from '../models.mjs';
 import { stop } from '../stop.mjs';
 
 const PY = labsPython();
@@ -52,7 +53,7 @@ const narration = { ...voiceDefaults, ...JSON.parse(readFileSync(join(dir, 'narr
 if (voiceArg >= 0) narration.voice = args[voiceArg + 1];
 const outDir = join(WORK, 'video', 'out', voiceArg >= 0 ? `${name}--${narration.voice.replace(/[^A-Za-z0-9_-]/g, '-')}` : name);
 const cacheDir = join(WORK, 'video', 'cache');
-const modelDir = join(WORK, 'video', 'models');
+const modelDir = modelsIn(WORK);
 mkdirSync(outDir, { recursive: true });
 mkdirSync(cacheDir, { recursive: true });
 
@@ -77,7 +78,8 @@ if (todo.length && kokoro) {
   console.log(`TTS: ${todo.length} line(s) with ${narration.voice} (offline)`);
   const jobs = join(cacheDir, 'tts-jobs.json');
   writeFileSync(jobs, JSON.stringify(todo.map((say) => ({ text: say, out: wavOf(say) }))), 'utf8');
-  if (!existsSync(join(modelDir, 'kokoro-v1.0.onnx'))) stop('Kokoro models missing. Run npx brisingo setup.');
+  const failed = await downloadModels(modelDir);
+  if (failed.length) stop(`The voices for videos are missing.\n${failed.join('\n')}`);
   const r = spawnSync(PY, [join(LAB, 'tts-kokoro.py'), jobs, narration.voice.slice(7), String(narration.rate), modelDir, kokoroLang], { encoding: 'utf8' });
   if (r.status !== 0) throw new Error('kokoro failed: ' + r.stdout + r.stderr);
 } else if (todo.length && neural) {
