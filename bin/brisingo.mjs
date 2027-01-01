@@ -29,7 +29,7 @@ Project
   init [--brand B] [--voice V] [--style S] [--work DIR] [--agents-line]   create labs.config.json and the project files
   guide [topic]                               the instructions for an agent, filled in for this project; without a topic: the list
   agent-files add | remove [--force]          keep copies of the instructions in the project (also: init --agent-files), or take them out
-  setup [--check] [--no-models]               install the venv, Python packages, voice models; check node_modules and the browser
+  setup [--check] [--models]                  install the venv and Python packages; check node_modules and the browser. --models: the voices too
   doctor                                      check config, setup, assets and agent files (changes nothing)
   voices [--set V] [--rate R] [--try V]       list the Kokoro voices, choose one, or hear one
   template [list|use|eject|add] ...           start a figure, sim, video or deck from a template; keep and change your own templates

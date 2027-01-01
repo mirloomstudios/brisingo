@@ -1,6 +1,6 @@
 """Offline TTS with Kokoro-82M (Apache-2.0) via kokoro-onnx (MIT).
 Usage: python tts-kokoro.py jobs.json <voice e.g. bm_george> <rate e.g. -5%> <models dir> [<lang, default en-gb>]
-The models (kokoro-v1.0.onnx, voices-v1.0.bin) live in <work>/video/models/ (git-ignored); `brisingo setup` downloads them from
+The models (kokoro-v1.0.onnx, voices-v1.0.bin) live in <work>/video/models/ (git-ignored); `brisingo video` downloads them the first time from
 https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0
 """
 import json, os, sys

@@ -51,7 +51,7 @@ Project templates live in `{{paths.templates}}` (`figure/<name>.svg`, `sim/<name
 
 | Command | Lab |
 |---|---|
-| `npx brisingo setup` | all (installs venv, packages, voice models; `--check` reports) |
+| `npx brisingo setup` | all (installs venv and packages; `--check` reports) |
 | `npx brisingo style` | style sample of the tokens, light and dark |
 | `npx brisingo style list`, `style use <name>`, `style check`, `style try` | ready-made styles, the rules of a look, and one picture to judge it by |
 | `npx brisingo video <video> --sheets` (`--draft`, no flag = full render) | video |
@@ -75,7 +75,7 @@ npx brisingo setup --check   # only report
 npx brisingo doctor          # check config, setup, assets and agent files
 ```
 
-`setup` does four things: checks Node 20+ and runs `npm install` if needed; creates the shared Python venv `{{work}}/.venv` (Python 3.10 to 3.13) and installs the package's pinned `requirements.txt` (numpy, pillow, kokoro-onnx, soundfile, imageio-ffmpeg with the bundled ffmpeg, edge-tts for drafts); downloads the Kokoro voice models (about 350 MB, from the kokoro-onnx `model-files-v1.0` release) into `{{work}}/video/models/`; and checks that Edge or Chrome is installed (playwright drives it, no browser download). Only videos need Python and the models: figures, scenes, simulations and decks run on Node and the browser.
+`setup` does three things: checks Node 20+ and runs `npm install` if needed; creates the shared Python venv `{{work}}/.venv` (Python 3.10 to 3.13) and installs the package's pinned `requirements.txt` (numpy, pillow, kokoro-onnx, soundfile, imageio-ffmpeg with the bundled ffmpeg, edge-tts for drafts); and checks that Edge or Chrome is installed (playwright drives it, no browser download). The first video downloads the Kokoro voice models (about 350 MB, from the kokoro-onnx `model-files-v1.0` release) into `{{work}}/video/models/`; `setup --models` does it earlier. Only videos need Python and the models: figures, scenes, simulations and decks run on Node and the browser.
 
 Never rely on a global `python` or a manually installed package: the lab tools use the venv. A new Python dependency or download is a change to the package (its `requirements.txt` or `setup.mjs`).
 

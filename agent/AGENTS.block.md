@@ -20,7 +20,7 @@ Commands, from `{{project}}`:
 
 | Command | What |
 |---|---|
-| `npx brisingo setup` (`--check` only reports) | Fresh checkout or a lab command fails on something missing: installs the labs venv, Python packages and the Kokoro voice models, and checks Node and the browser. Safe to re-run. Do this first |
+| `npx brisingo setup` (`--check` only reports) | Fresh checkout or a lab command fails on something missing: installs the labs venv and Python packages, and checks Node and the browser. Safe to re-run. Do this first |
 | `npx brisingo video`, `slides`, `render-figures`, `render-scenes`, `render-sims`, `check-figures` | Lab tools; see `labs.instructions.md` |
 | `npx brisingo voices` | List, hear (`--try`) or set (`--set`) the project voice |
 | `npx brisingo style` (`list`, `use`, `check`, `try`) | Style sample of the tokens (palette, text, strokes), light and dark; the ready-made styles; the rules of a look; one picture to judge it by |

@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- **`setup` no longer downloads the voices (350 MB).** The first video or `voices --try` does it, so a project with only figures, slides or simulations never does. `setup --models` downloads them straight away; `--no-models` is no longer needed.
+- `setup --check` and `doctor` no longer count missing voices as a problem.
+
 ## 0.11.0
 
 - **`npx brisingo guide`** prints the instructions for an agent, filled in with the paths of the project. `guide video`, `guide slides`, `guide figure`, `guide sim` and `guide style` are the main ones.

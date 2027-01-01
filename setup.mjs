@@ -2,38 +2,31 @@
 // One command to get a fresh checkout ready for every lab (video, slide, figure, sim). Safe to run again: it only does what is missing.
 //   brisingo setup                 (npm run setup-labs)  install everything that is missing
 //   brisingo setup --check         only report, change nothing (exit code 1 when something required is missing)
-//   brisingo setup --no-models     skip the 350 MB voice models
+//   brisingo setup --models        also download the 350 MB voice models now, instead of with the first video
 //
 // What it covers:
 //   1. Node 20+ and the project's npm packages (node_modules, with playwright-core and katex)
 //   2. Python 3.10-3.13, the shared venv <work>/.venv and the package's requirements.txt
-//   3. The Kokoro voice models in <work>/video/models (gitignored, downloaded from the kokoro-onnx release)
+//   3. The Kokoro voice models in <work>/video/models (gitignored): only reported, unless you pass --models
 //   4. Microsoft Edge or Chrome (playwright drives the installed browser; nothing is downloaded)
 
 import { spawnSync } from 'child_process';
-import { createWriteStream, existsSync, mkdirSync, readFileSync, renameSync, rmSync, statSync } from 'fs';
-import { join, relative, resolve } from 'path';
-import { Readable } from 'stream';
-import { pipeline } from 'stream/promises';
+import { existsSync } from 'fs';
+import { join, relative } from 'path';
 import { venvDir, venvPython } from './env.mjs';
 import { PROJECT, TOOL, WORK } from './config.mjs';
+import { downloadModels, mb, missingModels, modelDir } from './models.mjs';
 
 const SITE = PROJECT;
 const show = (p) => relative(PROJECT, p).split('\\').join('/');
 const check = process.argv.includes('--check');
-const skipModels = process.argv.includes('--no-models');
+const withModels = process.argv.includes('--models');
 const IS_WIN = process.platform === 'win32';
 
-const MODEL_BASE = 'https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/';
-const MODELS = [
-  { file: 'kokoro-v1.0.onnx', bytes: 325532387 },
-  { file: 'voices-v1.0.bin', bytes: 28214398 },
-];
-const MODEL_DIR = join(WORK, 'video', 'models');
+const MODEL_DIR = modelDir(WORK);
 
 let failed = 0;
 const ok = (m) => console.log(`  ok       ${m}`);
-const warn = (m) => console.log(`  warning  ${m}`);
 const bad = (m) => { failed++; console.log(`  MISSING  ${m}`); };
 const step = (m) => console.log(`\n${m}`);
 const run = (cmd, args, opts = {}) => spawnSync(cmd, args, { encoding: 'utf8', shell: IS_WIN && cmd === 'npm', ...opts });
@@ -106,29 +99,10 @@ if (venv) {
 
 // ---------------------------------------------------------------- 3. voice models
 step(`3. Kokoro voice models (${show(MODEL_DIR)}, not in git)`);
-if (skipModels) warn('skipped (--no-models); the video lab needs them');
-else {
-  for (const { file, bytes } of MODELS) {
-    const path = join(MODEL_DIR, file);
-    const have = existsSync(path) ? statSync(path).size : -1;
-    if (have === bytes) { ok(`${file} (${(bytes / 1e6).toFixed(0)} MB)`); continue; }
-    if (check) { bad(`${file}: run npx brisingo setup (downloads ${(bytes / 1e6).toFixed(0)} MB from ${MODEL_BASE}${file})`); continue; }
-    mkdirSync(MODEL_DIR, { recursive: true });
-    console.log(`  downloading ${file} (${(bytes / 1e6).toFixed(0)} MB) ...`);
-    const part = path + '.part';
-    try {
-      const res = await fetch(MODEL_BASE + file);
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      await pipeline(Readable.fromWeb(res.body), createWriteStream(part));
-      if (statSync(part).size !== bytes) throw new Error(`size ${statSync(part).size}, expected ${bytes}`);
-      renameSync(part, path);
-      ok(file);
-    } catch (e) {
-      rmSync(part, { force: true });
-      bad(`${file}: download failed (${e.message}). Download it by hand from ${MODEL_BASE}${file} into ${show(MODEL_DIR)}/`);
-    }
-  }
-}
+if (withModels && !check) (await downloadModels(MODEL_DIR)).forEach(bad);
+const absent = missingModels(MODEL_DIR);
+if (!absent.length) ok('the voices for videos');
+else if (check || !withModels) console.log(`  later    the first video downloads them (${mb(absent.reduce((sum, m) => sum + m.bytes, 0))}); npx brisingo setup --models does it now`);
 
 // ---------------------------------------------------------------- 4. browser
 step('4. Browser (Edge or Chrome, used by playwright)');
