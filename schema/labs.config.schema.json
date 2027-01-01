@@ -24,6 +24,7 @@
       "additionalProperties": false,
       "properties": {
         "root": { "type": "string", "description": "Folder with AGENTS.md and .github/, relative to this file.", "default": "." },
+        "files": { "type": "boolean", "description": "Keep copies of the agent instructions in the project, with a block in AGENTS.md. Without them, npx brisingo guide prints the instructions. Change it with npx brisingo agent-files add or remove." },
         "instructions": { "type": "string", "description": "Instruction folder, relative to agent.root.", "default": ".github/instructions" }
       }
     },

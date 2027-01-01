@@ -5,9 +5,9 @@ import { existsSync, readFileSync, readdirSync } from 'fs';
 import { dirname, join, relative } from 'path';
 import { TOOL, project } from './project.mjs';
 
-let p;
-before(() => { p = project(); });
-after(() => p.remove());
+let projects;
+before(() => { projects = [project(), project('--agent-files')]; });
+after(() => projects?.forEach((p) => p.remove()));
 
 const slug = (s) => s.toLowerCase().replace(/[`*]/g, '').replace(/[^\p{L}\p{N}_\- ]/gu, '').replace(/ /g, '-');
 const files = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
@@ -30,6 +30,8 @@ function broken(dir) {
 test('no broken links in the package', () => assert.deepEqual(broken(TOOL), []));
 
 test('no broken links or empty places in the files of a project', () => {
-  assert.deepEqual(broken(p.dir), []);
-  for (const f of files(p.dir)) assert.doesNotMatch(readFileSync(f, 'utf8'), /\{\{[\w.]+\}\}/, f);
+  for (const p of projects) {
+    assert.deepEqual(broken(p.dir), []);
+    for (const f of files(p.dir)) assert.doesNotMatch(readFileSync(f, 'utf8'), /\{\{[\w.]+\}\}/, f);
+  }
 });

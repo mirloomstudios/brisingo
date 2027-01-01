@@ -7,7 +7,7 @@ import { fileURLToPath } from 'url';
 
 export const TOOL = dirname(dirname(fileURLToPath(import.meta.url)));
 
-export function project() {
+export function project(...options) {
   const dir = mkdtempSync(join(tmpdir(), 'brisingo-'));
   const env = { ...process.env };
   delete env.LABS_CONFIG;
@@ -17,7 +17,7 @@ export function project() {
   };
   writeFileSync(join(dir, 'package.json'), '{ "name": "trial", "private": true }');
   symlinkSync(join(TOOL, 'node_modules'), join(dir, 'node_modules'), 'junction');
-  const made = run('init', '--brand', 'Trial', '--voice', 'bm_george');
+  const made = run('init', '--brand', 'Trial', '--voice', 'bm_george', ...options);
   if (made.status !== 0) throw new Error(made.out);
   const file = join(dir, 'labs.config.json');
   const config = JSON.parse(readFileSync(file, 'utf8'));

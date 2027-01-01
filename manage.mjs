@@ -1,15 +1,17 @@
 #!/usr/bin/env node
 // Brisingo project commands, called by bin/brisingo.mjs:
-//   init [--brand B] [--voice V] [--style S] [--work DIR] [--agent-root DIR]   labs.config.json, project files, agent instructions, AGENTS.md block
+//   init [--brand B] [--voice V] [--style S] [--work DIR] [--agent-files] [--agent-root DIR]   labs.config.json and project files
+//   guide [topic]                            print the agent instructions, filled in for this project
+//   agent-files add | remove [--force]       keep copies of the instructions in the project, or take them out
 //   doctor                                   check config, setup, assets and agent files (changes nothing)
 //   voices [--set V] [--rate R] [--try V [--text T]]   list, choose or hear the Kokoro voices
 //   template [list | use T NAME | eject T | add NAME PATH] [--force]   start from, change and add templates
 //   style list | use <name> [--force] | check [file]   the ready-made styles, start from one, check the rules
 //   sync-assets [--check]                    copy the visual core to paths.visualCore
-//   update [--force] [--check]               refresh assets, managed instruction files and the AGENTS.md block
+//   update [--force] [--check]               refresh assets, and the copies of the instructions if the project keeps them
 import { spawnSync } from 'child_process';
 import { createHash } from 'crypto';
-import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'fs';
+import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from 'fs';
 import { basename, dirname, join, relative, resolve, sep } from 'path';
 import { createInterface } from 'readline/promises';
 import { fileURLToPath } from 'url';
@@ -20,6 +22,18 @@ const readJson = (f) => JSON.parse(readFileSync(f, 'utf8'));
 const VERSION = readJson(join(TOOL, 'package.json')).version;
 const AGENT = join(TOOL, 'agent');
 const MANAGED = ['labs', 'figure-lab', 'sim-lab', 'slide-lab', 'style', 'video-lab', 'visual-core', 'visual-language'];
+// What `guide` calls them.
+const TOPICS = {
+  labs: ['labs', 'read this first: the loop, the commands, the shared rules and the rules of this project'],
+  video: ['video-lab', 'narrated explainer videos'],
+  slides: ['slide-lab', 'slide decks'],
+  figure: ['figure-lab', 'figures, animated figures and site scenes'],
+  sim: ['sim-lab', 'simulations with controls'],
+  style: ['style', 'set up, make or change the look'],
+  'visual-core': ['visual-core', 'the scene engine, for anyone who writes a scene'],
+  'visual-language': ['visual-language', 'colour, text and checks (part of labs)'],
+};
+const topicOf = (name) => Object.keys(TOPICS).find((t) => TOPICS[t][0] === name);
 const STARTERS = ['labs.project', 'visual-language.project'];
 // Up to 2.0 the package was called visual-labs. Files it managed under that name are recognised and move to the new one.
 const BEGIN = /<!-- (brisingo|visual-labs):begin/;
@@ -58,6 +72,15 @@ async function context() {
   const instrDir = resolve(agentRoot, instructions);
   const proj = posix(relative(agentRoot, PROJECT));
   const root = posix(relative(instrDir, agentRoot));
+  // Projects from before 0.11 have no agent.files: they keep their copies if they have any.
+  const agentsFile = join(agentRoot, 'AGENTS.md');
+  const copies = config.agent?.files ?? (MANAGED.some((n) => existsSync(join(instrDir, `${n}.instructions.md`)))
+    || (existsSync(agentsFile) && BEGIN.test(readFileSync(agentsFile, 'utf8'))));
+  // The project's own rules stay where they are; new ones go next to the copies, or else in the work folder.
+  const projectFile = (n) => {
+    const inInstructions = join(instrDir, `${n}.instructions.md`);
+    return copies || existsSync(inInstructions) ? inInstructions : join(WORK, `${n}.instructions.md`);
+  };
   const vars = {
     project: proj ? `${proj}/` : './',
     root: root ? `${root}/` : '',
@@ -76,7 +99,7 @@ async function context() {
   vars.meanings = tokens.meaning
     ? Object.entries(tokens.meaning).map(([k, v]) => `| \`${k}\` | ${v} |`).join('\n')
     : '| `ink` | text and structure |\n| `accent` | TODO: the one thing to look at |\n| TODO | one row per token in the palette |';
-  return { ...c, agentRoot, instrDir, tokens, vars };
+  return { ...c, agentRoot, instrDir, agentsFile, copies, projectFile, tokens, vars };
 }
 
 function render(text, vars, name) {
@@ -85,6 +108,18 @@ function render(text, vars, name) {
     if (k in vars) return vars[k];
     console.warn(`  warning  ${name}: {{${k}}} has no value in labs.config.json`);
     return m;
+  });
+}
+
+const withoutFrontmatter = (s) => s.replace(/^---\n[\s\S]*?\n---\n+/, '');
+
+// The same text for a project without copies: a link to an instruction file becomes the guide command that prints it.
+const INSTRUCTION = /\[[^\]]*\]\((?:[\w./-]*\/)?([\w.-]+)\.instructions\.md(?:#[\w-]+)?\)|`?(?:[\w./-]*\/)?([\w.-]+)\.instructions\.md`?/g;
+function asGuide(text, ctx) {
+  return text.replace(INSTRUCTION, (m, linked, named) => {
+    const name = linked ?? named;
+    if (STARTERS.includes(name)) return `\`${posix(relative(ctx.agentRoot, ctx.projectFile(name)))}\``;
+    return topicOf(name) ? `\`npx brisingo guide ${topicOf(name)}\`` : m;
   });
 }
 
@@ -98,6 +133,7 @@ function withHeader(name, body) {
 
 // ---------------------------------------------------------------- plans: what each file should become
 function agentPlan(ctx) {
+  if (!ctx.copies) return [];
   const items = MANAGED.map((n) => {
     const name = `${n}.instructions.md`;
     const file = join(ctx.instrDir, name);
@@ -108,7 +144,7 @@ function agentPlan(ctx) {
     const h = cur.match(HEADER);
     return { file, next, state: h && sha(cur.replace(HEADER, '')) === h[1] ? 'update' : 'edited' };
   });
-  const file = join(ctx.agentRoot, 'AGENTS.md');
+  const file = ctx.agentsFile;
   const block = render(readFileSync(join(AGENT, 'AGENTS.block.md'), 'utf8'), ctx.vars, 'AGENTS.block.md').trimEnd();
   if (!existsSync(file)) return [...items, { file, next: `${block}\n`, state: 'create' }];
   const cur = lf(readFileSync(file, 'utf8'));
@@ -158,11 +194,88 @@ function apply(items, { check = false, force = false } = {}) {
 function starters(ctx) {
   for (const n of STARTERS) {
     const name = `${n}.instructions.md`;
-    const file = join(ctx.instrDir, name);
+    const file = ctx.projectFile(n);
     if (existsSync(file)) { console.log(`  ok       ${shown(file)} (project file, never overwritten)`); continue; }
-    writeText(file, render(readFileSync(join(AGENT, 'project', name), 'utf8'), ctx.vars, name));
+    const text = render(readFileSync(join(AGENT, 'project', name), 'utf8'), ctx.vars, name);
+    writeText(file, ctx.copies ? text : asGuide(withoutFrontmatter(text), ctx));
     console.log(`  created  ${shown(file)} (project file: fill in the TODOs)`);
   }
+}
+
+// ---------------------------------------------------------------- guide and copies
+async function guide() {
+  const ctx = await context();
+  const asked = args.find((a) => !a.startsWith('--'));
+  const topic = TOPICS[asked] ? asked : { slide: 'slides', scene: 'visual-core' }[asked] ?? topicOf(asked);
+  if (asked && !topic) fail(`No guide "${asked}". There is ${Object.keys(TOPICS).join(', ')}.`);
+  const managed = (n) => asGuide(withoutFrontmatter(render(readFileSync(join(AGENT, `${n}.instructions.md`), 'utf8'), ctx.vars, n)), ctx);
+  const look = ctx.projectFile('visual-language.project');
+  const todo = !existsSync(look) || readFileSync(look, 'utf8').includes('TODO');
+  const out = [`Brisingo ${VERSION}. Run commands from ${posix(ctx.PROJECT)}. Paths below start at ${posix(ctx.agentRoot)}.`];
+  if (todo && topic !== 'style') out.push('The look of this project is not set up yet: follow `npx brisingo guide style` before any other visual work.');
+  if (!topic) {
+    out.push(`Instructions for an agent, or for you:\n\n${Object.entries(TOPICS).map(([t, [, about]]) => `  npx brisingo guide ${t.padEnd(16)} ${about}`).join('\n')}`);
+  } else {
+    if (!['labs', 'visual-language'].includes(topic)) out.push('Read `npx brisingo guide labs` too, once per session: it has the shared rules and the rules of this project.');
+    out.push(managed(TOPICS[topic][0]));
+    if (topic === 'labs') {
+      out.push(managed('visual-language'));
+      for (const n of STARTERS) {
+        const file = ctx.projectFile(n);
+        out.push(existsSync(file) ? asGuide(withoutFrontmatter(lf(readFileSync(file, 'utf8'))), ctx) : `${shown(file)} is missing: npx brisingo init creates it.`);
+      }
+    }
+  }
+  console.log(out.map((s) => s.trim()).join('\n\n'));
+}
+
+function keepCopies(ctx, files) {
+  const cfg = readJson(ctx.CONFIG_FILE);
+  cfg.agent = { ...cfg.agent, files };
+  writeText(ctx.CONFIG_FILE, `${JSON.stringify(cfg, null, 2)}\n`);
+}
+
+async function agentFiles() {
+  const [sub] = args.filter((a) => !a.startsWith('--'));
+  if (!['add', 'remove'].includes(sub)) fail('Usage: agent-files add | remove [--force]');
+  let ctx = await context();
+  if (sub === 'add') {
+    // The copies link to the project's own rules in the same folder.
+    for (const n of STARTERS) {
+      const from = join(ctx.WORK, `${n}.instructions.md`);
+      const to = join(ctx.instrDir, `${n}.instructions.md`);
+      if (!existsSync(from) || existsSync(to)) continue;
+      mkdirSync(ctx.instrDir, { recursive: true });
+      renameSync(from, to);
+      console.log(`  moved    ${shown(from)} to ${shown(to)}`);
+    }
+    keepCopies(ctx, true);
+    // Read the config again in a new process: the modules keep the old one.
+    process.exit(spawnSync(process.execPath, [join(TOOL, 'manage.mjs'), 'update', ...(has('--force') ? ['--force'] : [])], { stdio: 'inherit' }).status ?? 1);
+  }
+  ctx = { ...ctx, copies: true }; // plan for the files that an earlier run kept, too
+  let kept = 0;
+  for (const it of agentPlan(ctx).filter((i) => i.file !== ctx.agentsFile)) {
+    if (it.state === 'create') continue;
+    if (it.state === 'edited' && !has('--force')) { kept++; console.log(`  edited   ${shown(it.file)}: has local edits, kept (--force removes it)`); continue; }
+    rmSync(it.file);
+    console.log(`  removed  ${shown(it.file)}`);
+  }
+  if (existsSync(ctx.agentsFile)) {
+    const cur = lf(readFileSync(ctx.agentsFile, 'utf8'));
+    const begin = cur.match(BEGIN);
+    const end = begin && `<!-- ${begin[1]}:end -->`;
+    const b = begin ? cur.indexOf(end) : -1;
+    if (begin && b > begin.index) {
+      const rest = [cur.slice(0, begin.index).trimEnd(), cur.slice(b + end.length).trim()].filter(Boolean).join('\n\n');
+      if (rest) writeText(ctx.agentsFile, `${rest}\n`); else rmSync(ctx.agentsFile);
+      console.log(`  ${rest ? 'updated  ' : 'removed  '}${shown(ctx.agentsFile)}${rest ? ' (without the Brisingo block)' : ''}`);
+    }
+  }
+  keepCopies(ctx, false);
+  for (const n of STARTERS) if (existsSync(ctx.projectFile(n))) console.log(`  ok       ${shown(ctx.projectFile(n))} (project file, stays)`);
+  if (kept) console.log('\nMove your edits to the project files, then run this again with --force.');
+  console.log('\nThe instructions now come from npx brisingo guide. Links to the removed files in your own documents need a change.');
 }
 
 // ---------------------------------------------------------------- voices
@@ -268,7 +381,7 @@ async function init() {
       brand,
       ...(opt('--tagline') ? { tagline: opt('--tagline') } : {}),
       video: { voice, rate: '+0%', ...(voice.startsWith('kokoro:') ? { lang: langOf(voice) } : {}) },
-      agent: { root: posix(opt('--agent-root') ?? '.') },
+      agent: { root: posix(opt('--agent-root') ?? '.'), files: has('--agent-files') },
       paths: {
         work,
         tokens: w('visual-tokens.json'),
@@ -309,8 +422,7 @@ async function init() {
 
   console.log('\nProject files');
   starters(ctx);
-  console.log('\nAgent files');
-  apply(agentPlan(ctx));
+  if (ctx.copies) { console.log('\nAgent files'); apply(agentPlan(ctx)); }
   const assets = assetPlan(ctx);
   if (assets.length) { console.log('\nAssets'); apply(assets); }
 
@@ -320,7 +432,10 @@ Your turn:
   2. Check the paths in labs.config.json (figures, scenes, sims, lessons) and gitignore ${posix(relative(cwd, paths.videoScenesOut))}/.
   3. Ask your agent to "set up the Brisingo look": it asks a few questions, edits ${posix(relative(cwd, paths.tokens))},
      checks the result with npx brisingo style and fills in the TODOs in the two *.project.instructions.md files.
-  4. Optional: npm scripts such as "video": "brisingo video".`);
+  4. Optional: npm scripts such as "video": "brisingo video".${ctx.copies ? '' : `
+
+Your agent gets its instructions from the Brisingo plugin, or from npx brisingo guide. Without the plugin, add this line to AGENTS.md:
+  For videos, slides, figures and simulations, run npx brisingo guide first.`}`);
 }
 
 // ---------------------------------------------------------------- styles
@@ -373,7 +488,7 @@ async function style() {
     const gone = Object.values(before).filter((hex) => !now.has(hex));
     const old = [ctx.paths.figures, ctx.paths.figureDrafts].flatMap(walk).filter((f) => { const s = readFileSync(f, 'utf8').toLowerCase(); return gone.some((hex) => s.includes(hex.toLowerCase())); });
     if (old.length) console.log(`\n${old.length} figure(s) still have the old colours: npx brisingo check-figures names them.`);
-    console.log(`\nNext: npx brisingo style shows it. The colour table in ${shown(join(ctx.instrDir, 'visual-language.project.instructions.md'))} must say what each colour means (meaning in the tokens).`);
+    console.log(`\nNext: npx brisingo style shows it. The colour table in ${shown(ctx.projectFile('visual-language.project'))} must say what each colour means (meaning in the tokens).`);
     return;
   }
   if (sub === 'check') {
@@ -509,7 +624,7 @@ function template() {
       const dest = projectDir(kind, a);
       guard(dest);
       copyTemplate(src, dest, ctx, a, true);
-      console.log(`  created  ${shown(dest)} (${kind} template ${a})\nUse it: npx brisingo template use ${a} <new-name>. Name it in ${shown(join(ctx.instrDir, 'labs.project.instructions.md'))} if it is the default for ${kind}s.`);
+      console.log(`  created  ${shown(dest)} (${kind} template ${a})\nUse it: npx brisingo template use ${a} <new-name>. Name it in ${shown(ctx.projectFile('labs.project'))} if it is the default for ${kind}s.`);
     } else fail(`Unknown template command: ${sub}. Use list, use, eject or add.`);
   });
 }
@@ -541,9 +656,9 @@ async function doctor() {
   } else console.log(`  warning  ${voice} is not a Kokoro voice: drafts only`);
 
   console.log('\nLook');
-  const lang = join(ctx.instrDir, 'visual-language.project.instructions.md');
+  const lang = ctx.projectFile('visual-language.project');
   const starterTokens = existsSync(ctx.paths.tokens) && lf(readFileSync(ctx.paths.tokens, 'utf8')).replace(/visual-labs/g, 'Brisingo').replace(/npx Brisingo/g, 'npx brisingo') === lf(readFileSync(join(TOOL, 'assets', 'visual-tokens.json'), 'utf8'));
-  if (existsSync(lang) && readFileSync(lang, 'utf8').includes('TODO')) console.log(`  todo     ${shown(lang)} has TODOs: ask your agent to "set up the Brisingo look" (style.instructions.md)`);
+  if (existsSync(lang) && readFileSync(lang, 'utf8').includes('TODO')) console.log(`  todo     ${shown(lang)} has TODOs: ask your agent to "set up the Brisingo look" (npx brisingo guide style)`);
   else if (starterTokens) console.log(`  todo     ${shown(ctx.paths.tokens)} is the starter palette: ask your agent to "set up the Brisingo look"`);
   else console.log('  ok       project tokens and visual language (npx brisingo style shows them)');
 
@@ -556,10 +671,11 @@ async function doctor() {
   problems += apply(assets, { check: true });
   console.log('\nAgent files');
   for (const n of STARTERS) {
-    const file = join(ctx.instrDir, `${n}.instructions.md`);
+    const file = ctx.projectFile(n);
     if (existsSync(file)) console.log(`  ok       ${shown(file)}`);
     else { problems++; console.log(`  missing  ${shown(file)} (npx brisingo init creates it)`); }
   }
+  if (!ctx.copies) console.log('  ok       no copies of the instructions: npx brisingo guide prints them');
   problems += apply(agentPlan(ctx), { check: true });
 
   console.log(problems ? `\n${problems} problem(s). npx brisingo update refreshes managed files; setup installs what is missing.` : '\nAll good.');
@@ -568,6 +684,8 @@ async function doctor() {
 
 // ---------------------------------------------------------------- dispatch
 if (cmd === 'init') await init();
+else if (cmd === 'guide') await guide();
+else if (cmd === 'agent-files') await agentFiles();
 else if (cmd === 'doctor') await doctor();
 else if (cmd === 'voices') await voices();
 else if (cmd === 'template') await template();
@@ -581,7 +699,7 @@ else if (cmd === 'sync-assets') {
   const force = has('--force');
   console.log('Assets');
   let n = apply(assetPlan(ctx), { check, force });
-  console.log('Agent files');
+  console.log(ctx.copies ? 'Agent files' : 'Agent files: no copies in this project, npx brisingo guide prints them');
   n += apply(agentPlan(ctx), { check, force });
   process.exit(check && n ? 1 : 0);
 } else fail(`Unknown command: ${cmd}`);
