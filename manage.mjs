@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Brisingo project commands, called by bin/brisingo.mjs:
-//   init [--brand B] [--voice V] [--style S] [--work DIR] [--agent-files] [--agent-root DIR]   labs.config.json and project files
+//   init [--brand B] [--voice V] [--style S] [--work DIR] [--agents-line | --agent-files] [--agent-root DIR]   labs.config.json and project files
 //   guide [topic]                            print the agent instructions, filled in for this project
 //   agent-files add | remove [--force]       keep copies of the instructions in the project, or take them out
 //   doctor                                   check config, setup, assets and agent files (changes nothing)
@@ -275,7 +275,7 @@ async function agentFiles() {
   keepCopies(ctx, false);
   for (const n of STARTERS) if (existsSync(ctx.projectFile(n))) console.log(`  ok       ${shown(ctx.projectFile(n))} (project file, stays)`);
   if (kept) console.log('\nMove your edits to the project files, then run this again with --force.');
-  console.log('\nThe instructions now come from npx brisingo guide. Links to the removed files in your own documents need a change.');
+  console.log('\nThe instructions now come from npx brisingo guide: npx brisingo init --agents-line tells your agent so in AGENTS.md. Links to the removed files in your own documents need a change.');
 }
 
 // ---------------------------------------------------------------- voices
@@ -351,6 +351,24 @@ async function voices() {
 }
 
 // ---------------------------------------------------------------- init
+// One line in AGENTS.md is enough for an agent to find the rest. It is the project's file: only with a yes or --agents-line.
+async function agentsLine(ctx) {
+  const cur = existsSync(ctx.agentsFile) ? lf(readFileSync(ctx.agentsFile, 'utf8')) : '';
+  if (cur.includes('npx brisingo guide')) { console.log(`  ok       ${shown(ctx.agentsFile)} names npx brisingo guide`); return; }
+  const folder = ctx.vars.project === './' ? '' : ` in \`${ctx.vars.project}\``;
+  const line = `For videos, slides, figures and simulations, run \`npx brisingo guide\`${folder} first.`;
+  let yes = has('--agents-line');
+  if (!yes && process.stdin.isTTY && !opt('--brand')) {
+    const rl = createInterface({ input: process.stdin, output: process.stdout });
+    console.log(`Your coding agent finds Brisingo with this line in ${shown(ctx.agentsFile)}:\n  ${line}`);
+    yes = !/^n/i.test((await rl.question('Add it? [Y/n]: ')).trim());
+    rl.close();
+  }
+  if (!yes) { console.log(`  todo     add this line to ${shown(ctx.agentsFile)}, so your agent finds Brisingo (or run init --agents-line):\n           ${line}`); return; }
+  writeText(ctx.agentsFile, cur.trim() ? `${cur.trimEnd()}\n\n${line}\n` : `${line}\n`);
+  console.log(`  ${cur ? 'updated ' : 'created '} ${shown(ctx.agentsFile)} (one line)`);
+}
+
 async function init() {
   const cwd = process.cwd();
   const cfgFile = join(cwd, 'labs.config.json');
@@ -426,16 +444,15 @@ async function init() {
   const assets = assetPlan(ctx);
   if (assets.length) { console.log('\nAssets'); apply(assets); }
 
+  if (!ctx.copies) { console.log('\nAgent'); await agentsLine(ctx); }
+
   console.log(`
 Your turn:
   1. npx brisingo setup             (venv, Python packages, voice models; checks Node and the browser)
   2. Check the paths in labs.config.json (figures, scenes, sims, lessons) and gitignore ${posix(relative(cwd, paths.videoScenesOut))}/.
   3. Ask your agent to "set up the Brisingo look": it asks a few questions, edits ${posix(relative(cwd, paths.tokens))},
      checks the result with npx brisingo style and fills in the TODOs in the two *.project.instructions.md files.
-  4. Optional: npm scripts such as "video": "brisingo video".${ctx.copies ? '' : `
-
-Your agent gets its instructions from the Brisingo plugin, or from npx brisingo guide. Without the plugin, add this line to AGENTS.md:
-  For videos, slides, figures and simulations, run npx brisingo guide first.`}`);
+  4. Optional: npm scripts such as "video": "brisingo video".`);
 }
 
 // ---------------------------------------------------------------- styles

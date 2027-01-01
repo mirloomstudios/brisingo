@@ -24,7 +24,7 @@ Every lab reads the same project tokens (palette, opacities, font sizes, strokes
 
 ## Quick start
 
-In a terminal, from the folder of your project (the one with `package.json`, if it has one):
+Open a terminal in the folder of your project: your figures, videos and decks go there. In a website that is the folder with `package.json`. In a new or empty folder, run `npm init -y` first, so that npm installs Brisingo there and not in a folder above it.
 
 ```
 npm install --save-dev brisingo
@@ -33,32 +33,17 @@ npx brisingo setup     # venv, Python packages, voice models; checks Node and th
 npx brisingo doctor    # checks everything; says what is still to do
 ```
 
-Then install the [plugin](#install-the-plugin) for your coding agent, and ask it: **"Set up the Brisingo look for this project."** See [Let an agent set up the look](#let-an-agent-set-up-the-look).
+Then ask your coding agent: **"Set up the Brisingo look for this project."** See [Let an agent set up the look](#let-an-agent-set-up-the-look).
 
-## Install the plugin
+## How your agent knows what to do
 
-The plugin tells your coding agent how to work with Brisingo. You install it once, for all your projects; the projects themselves get no instruction files. It is in the `plugin/` folder of this repository, in the format of Claude Code, which VS Code reads too.
-
-**Claude Code:**
+`init` offers to add one line to your `AGENTS.md`, the file that coding agents such as Copilot, Codex and Claude Code read:
 
 ```
-/plugin marketplace add mirloomstudios/brisingo
-/plugin install brisingo@mirloomstudios
+For videos, slides, figures and simulations, run `npx brisingo guide` first.
 ```
 
-**GitHub Copilot in VS Code:** add the marketplace to your user settings, then install **brisingo** from the Plugins page:
-
-```json
-"chat.plugins.marketplaces": ["mirloomstudios/brisingo"]
-```
-
-**Another agent, or no plugin:** add this line to your `AGENTS.md`:
-
-```
-For videos, slides, figures and simulations, run npx brisingo guide first.
-```
-
-`npx brisingo guide` lists the instructions and `npx brisingo guide video` prints those for videos, filled in with the paths of your project. You can read them yourself too.
+That is all it needs. `npx brisingo guide` lists the instructions, and `npx brisingo guide video` prints those for videos, filled in with the paths and rules of your project. They come from the installed package, so they always fit its version, and your repository stays free of long instruction files. You can read them yourself too.
 
 **Copies in the project:** do you want the instructions as files in your repository? Use `init --agent-files`, or `npx brisingo agent-files add` later. `npx brisingo agent-files remove` takes them out again.
 
@@ -75,6 +60,7 @@ For videos, slides, figures and simulations, run npx brisingo guide first.
    - empty `video/`, `slide/` and `figure/drafts/` folders for your sources.
 4. **Writes two files for the rules of your project** in the work folder, with TODOs, written once and then yours: `labs.project.instructions.md` (languages, publishing) and `visual-language.project.instructions.md` (what each colour means, sizes, conventions of your subject, content checks).
 5. **Copies the visual core** (`engine.js`, `kit.js`, `sim.js`) to `paths.visualCore` (default `static/visual-core`) so the site can serve scenes and simulations.
+6. **Offers one line for `AGENTS.md`**, so your agent finds Brisingo. `--agents-line` adds it without asking.
 
 With `--agent-files` it also copies the eight instruction files to `.github/instructions/` (under `agent.root`), together with the two project files, and adds a block to `AGENTS.md` that says which file to read for which task. `update` refreshes those copies.
 
@@ -237,9 +223,7 @@ npx brisingo update      # refreshes managed files; lists files you edited and k
 npx brisingo doctor
 ```
 
-The plugin updates in your agent: `/plugin` in Claude Code, **Chat: Update Plugins** in VS Code.
-
-A project from before 0.11 keeps its copies of the instructions. To use the plugin instead, run `npx brisingo agent-files remove`: files you edited and your own project files stay.
+A project from before 0.11 keeps its copies of the instructions. To use `guide` instead, run `npx brisingo agent-files remove`, then `npx brisingo init --agents-line`. Files you edited and your own project files stay.
 
 These copies carry a "Managed by Brisingo" header with a hash. `update` replaces them only when you have not edited them; `--force` overwrites local edits. Your config, tokens, project instruction files and sources are never touched.
 
@@ -252,7 +236,7 @@ Add `npx brisingo check-figures` to CI. The other labs need a browser, and video
 ## Releasing (maintainers)
 
 1. Change the package, run `npm ci` once and `npm test` (it needs Edge or Chrome; GitHub runs the same tests on Windows and Linux). Then try it in a project with `npm install <path-to-clone>`, run the sheets and look at them.
-2. Bump `version` in `package.json` (`npm version X.Y.Z --no-git-tag-version`) and in `plugin/.claude-plugin/plugin.json`: agents offer the new plugin once it is on `main`, so publish soon after. Push the commit and the tag `vX.Y.Z`. The Publish workflow (`.github/workflows/publish.yml`) runs the tests and publishes it to npm; a version that is already there is skipped. It can also be started by hand from the Actions tab.
+2. Bump `version` in `package.json` (`npm version X.Y.Z`), push the commit and the tag `vX.Y.Z`. The Publish workflow (`.github/workflows/publish.yml`) runs the tests and publishes it to npm; a version that is already there is skipped. It can also be started by hand from the Actions tab.
 3. In each project: `npm install --save-dev brisingo@X.Y.Z`, `npx brisingo update`, re-render.
 
 The workflow uses npm trusted publishing, so the repository holds no npm token. Set it up once:

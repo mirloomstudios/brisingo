@@ -26,7 +26,7 @@ const MANAGE = ['init', 'guide', 'agent-files', 'doctor', 'voices', 'sync-assets
 const HELP = `Brisingo ${VERSION}
 
 Project
-  init [--brand B] [--voice V] [--style S] [--work DIR]   create labs.config.json and the project files
+  init [--brand B] [--voice V] [--style S] [--work DIR] [--agents-line]   create labs.config.json and the project files
   guide [topic]                               the instructions for an agent, filled in for this project; without a topic: the list
   agent-files add | remove [--force]          keep copies of the instructions in the project (also: init --agent-files), or take them out
   setup [--check] [--no-models]               install the venv, Python packages, voice models; check node_modules and the browser

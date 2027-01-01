@@ -2,9 +2,8 @@
 
 ## 0.11.0
 
-- **A plugin for coding agents**, for Claude Code and for GitHub Copilot in VS Code: install it once and use it in every project. See [Install the plugin](README.md#install-the-plugin).
 - **`npx brisingo guide`** prints the instructions for an agent, filled in with the paths of the project. `guide video`, `guide slides`, `guide figure`, `guide sim` and `guide style` are the main ones.
-- **`init` no longer copies instruction files into a new project** and leaves `AGENTS.md` alone. The two files with the rules of the project go in the work folder. `init --agent-files` does it the old way.
+- **`init` no longer copies instruction files into a new project.** It offers to add one line to `AGENTS.md` instead (`--agents-line` adds it without asking). The two files with the rules of the project go in the work folder. `init --agent-files` still makes the copies, with the block in `AGENTS.md`.
 - **Nothing changes in a project that has the copies:** `update` keeps refreshing them. `npx brisingo agent-files remove` takes them out, and keeps your project files and the files you edited.
 
 ## 0.10.1

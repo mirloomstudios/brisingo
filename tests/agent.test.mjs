@@ -1,9 +1,9 @@
-// The instructions for agents: printed by guide, as copies in the project, and the plugin that points to them.
+// The instructions for agents: printed by guide, or as copies in the project.
 import assert from 'node:assert/strict';
 import { after, before, test } from 'node:test';
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'fs';
 import { join } from 'path';
-import { TOOL, project } from './project.mjs';
+import { project } from './project.mjs';
 
 let bare, full;
 before(() => { bare = project(); full = project('--agent-files'); });
@@ -72,14 +72,15 @@ test('agent-files add makes the copies and takes the project files along', () =>
   } finally { p.remove(); }
 });
 
-test('the plugin fits the package', () => {
-  assert.equal(json(TOOL, 'plugin', '.claude-plugin', 'plugin.json').version, json(TOOL, 'package.json').version);
-  const [entry] = json(TOOL, '.claude-plugin', 'marketplace.json').plugins;
-  assert.ok(existsSync(join(TOOL, entry.source, '.claude-plugin', 'plugin.json')));
-  const skills = join(TOOL, 'plugin', 'skills');
-  for (const s of readdirSync(skills)) {
-    const text = readFileSync(join(skills, s, 'SKILL.md'), 'utf8');
-    assert.match(text, new RegExp(`^---\nname: ${s}\ndescription: .+\n---\n`));
-    for (const [, topic] of text.matchAll(/brisingo guide ([\w-]+)/g)) assert.ok(TOPICS.includes(topic), `${s}: ${topic}`);
-  }
+test('init adds its line to AGENTS.md only when asked, and once', () => {
+  const p = project();
+  const file = join(p.dir, 'AGENTS.md');
+  try {
+    assert.ok(!existsSync(file));
+    writeFileSync(file, '# Mine\n');
+    assert.match(p.run('init').out, /todo +add this line to AGENTS\.md/);
+    assert.equal(readFileSync(file, 'utf8'), '# Mine\n');
+    for (let i = 0; i < 2; i++) assert.equal(p.run('init', '--agents-line').status, 0);
+    assert.equal(readFileSync(file, 'utf8'), '# Mine\n\nFor videos, slides, figures and simulations, run `npx brisingo guide` first.\n');
+  } finally { p.remove(); }
 });
