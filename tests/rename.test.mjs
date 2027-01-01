@@ -19,7 +19,7 @@ function age(name) {
   writeFileSync(at(...instructions(name)), old.replace(HEADER, `<!-- Managed by visual-labs 2.0.0 from agent/${name}.instructions.md (sha256:${hash}). Change the package and run npx visual-labs update; local edits are kept unless --force. -->\n`));
 }
 
-before(() => { trial = project(); });
+before(() => { trial = project('--agent-files'); });
 after(() => trial?.remove());
 
 test('update moves a project from visual-labs to Brisingo', () => {

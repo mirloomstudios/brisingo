@@ -24,7 +24,7 @@ Every lab reads the same project tokens (palette, opacities, font sizes, strokes
 
 ## Quick start
 
-In a terminal, from the folder of your project (the one with `package.json`, if it has one):
+Open a terminal in the folder of your project: your figures, videos and decks go there. In a website that is the folder with `package.json`. In a new or empty folder, run `npm init -y` first, so that npm installs Brisingo there and not in a folder above it.
 
 ```
 npm install --save-dev brisingo
@@ -34,6 +34,18 @@ npx brisingo doctor    # checks everything; says what is still to do
 ```
 
 Then ask your coding agent: **"Set up the Brisingo look for this project."** See [Let an agent set up the look](#let-an-agent-set-up-the-look).
+
+## How your agent knows what to do
+
+`init` offers to add one line to your `AGENTS.md`, the file that coding agents such as Copilot, Codex and Claude Code read:
+
+```
+For videos, slides, figures and simulations, run `npx brisingo guide` first.
+```
+
+That is all it needs. `npx brisingo guide` lists the instructions, and `npx brisingo guide video` prints those for videos, filled in with the paths and rules of your project. They come from the installed package, so they always fit its version, and your repository stays free of long instruction files. You can read them yourself too.
+
+**Copies in the project:** do you want the instructions as files in your repository? Use `init --agent-files`, or `npx brisingo agent-files add` later. `npx brisingo agent-files remove` takes them out again.
 
 ## What `init` does
 
@@ -46,11 +58,11 @@ Then ask your coding agent: **"Set up the Brisingo look for this project."** See
    - `figure/baseline.json` (figures that predate the tokens) and `figure/video-scenes.json` (video scenes shown on site pages);
    - `.gitignore` for the venv, models, caches and outputs;
    - empty `video/`, `slide/` and `figure/drafts/` folders for your sources.
-4. **Writes the agent instructions** into `.github/instructions/` (under `agent.root`):
-   - eight managed files (`labs`, `style`, `figure-lab`, `sim-lab`, `slide-lab`, `video-lab`, `visual-core`, `visual-language`), refreshed by `update`;
-   - two project files with TODOs, written once and then yours: `labs.project.instructions.md` (languages, publishing) and `visual-language.project.instructions.md` (what each colour means, sizes, conventions of your subject, content checks).
-5. **Adds a Brisingo block to `AGENTS.md`**, between `<!-- brisingo:begin` and `<!-- brisingo:end -->`. It tells any agent (Copilot, Claude Code, Codex) which instruction file to read for which task, and to set up the look first.
-6. **Copies the visual core** (`engine.js`, `kit.js`, `sim.js`) to `paths.visualCore` (default `static/visual-core`) so the site can serve scenes and simulations.
+4. **Writes two files for the rules of your project** in the work folder, with TODOs, written once and then yours: `labs.project.instructions.md` (languages, publishing) and `visual-language.project.instructions.md` (what each colour means, sizes, conventions of your subject, content checks).
+5. **Copies the visual core** (`engine.js`, `kit.js`, `sim.js`) to `paths.visualCore` (default `static/visual-core`) so the site can serve scenes and simulations.
+6. **Offers one line for `AGENTS.md`**, so your agent finds Brisingo. `--agents-line` adds it without asking.
+
+With `--agent-files` it also copies the eight instruction files to `.github/instructions/` (under `agent.root`), together with the two project files, and adds a block to `AGENTS.md` that says which file to read for which task. `update` refreshes those copies.
 
 ## Configuration
 
@@ -63,7 +75,7 @@ Then ask your coding agent: **"Set up the Brisingo look for this project."** See
   "brand": "My Project",
   "tagline": "Learn it by seeing it",
   "video": { "voice": "kokoro:bf_emma", "rate": "-5%", "lang": "en-gb" },
-  "agent": { "root": "." },
+  "agent": { "root": ".", "files": false },
   "paths": {
     "work": "labs",
     "tokens": "labs/visual-tokens.json",
@@ -127,11 +139,11 @@ Edge voices (`<name>Neural`) and Windows SAPI voices are for drafts only. A vide
 
 ## Let an agent set up the look
 
-Most projects want their own look, and an agent can do the whole first pass. After `init`, `visual-language.project.instructions.md` has TODOs. While it does, the `AGENTS.md` block tells the agent to follow [the style guide](agent/style.instructions.md) before any other visual work, and `doctor` reports it:
+Most projects want their own look, and an agent can do the whole first pass. After `init`, `visual-language.project.instructions.md` has TODOs. While it does, `npx brisingo guide` tells the agent to follow [the style guide](agent/style.instructions.md) before any other visual work, and `doctor` reports it:
 
 ```
 Look
-  todo     .github/instructions/visual-language.project.instructions.md has TODOs: ask your agent to "set up the Brisingo look"
+  todo     labs/visual-language.project.instructions.md has TODOs: ask your agent to "set up the Brisingo look"
 ```
 
 The agent then:
@@ -158,13 +170,13 @@ npx brisingo check-figures              # the rules that need no browser (put it
 
 A new sim starts in `<work>/sim/drafts` (`paths.simDrafts`), which the site does not serve. Move it to `paths.sims` to publish it.
 
-On a page, load `engine.js`, `kit.js`, `sim.js` and the simulation, and call `Sim.mount(element, 'my-sim', { lang, colors, values })`. It returns `{ state, set, setColors, destroy }` and draws no controls: the page makes them from `SIMS['my-sim'].params`. The format is described at the top of [`visual-core/sim.js`](visual-core/sim.js) and in `sim-lab.instructions.md`.
+On a page, load `engine.js`, `kit.js`, `sim.js` and the simulation, and call `Sim.mount(element, 'my-sim', { lang, colors, values })`. It returns `{ state, set, setColors, destroy }` and draws no controls: the page makes them from `SIMS['my-sim'].params`. The format is described at the top of [`visual-core/sim.js`](visual-core/sim.js) and in `npx brisingo guide sim`.
 
 Simulations and decks run in JavaScript only. [CHANGELOG.md](CHANGELOG.md) says how to convert Python ones from visual-labs 1.x.
 
 ## Templates: make them your own
 
-The package ships starters: figure templates and fragments, one simulation, one video (`narration.json` and `scenes.js`) and one deck (`deck.mjs` and `scenes.js`). They are neutral and meant to be changed. The package provides the commands and the agent instructions ("Customise templates" in `labs.instructions.md`); you and your agent do the customising:
+The package ships starters: figure templates and fragments, one simulation, one video (`narration.json` and `scenes.js`) and one deck (`deck.mjs` and `scenes.js`). They are neutral and meant to be changed. The package provides the commands and the agent instructions ("Customise templates" in `npx brisingo guide labs`); you and your agent do the customising:
 
 ```
 npx brisingo template list                       package and project templates
@@ -181,7 +193,9 @@ Run from the folder with `labs.config.json`.
 
 | Command | What |
 |---|---|
-| `init` | Create the config, project files, agent instructions and `AGENTS.md` block |
+| `init` | Create the config and the project files |
+| `guide [topic]` | Print the instructions for an agent, filled in for this project; without a topic: the list |
+| `agent-files add\|remove [--force]` | Keep copies of the instructions in the project, or take them out |
 | `setup [--check]` | Install the venv, Python packages and voice models; check Node and the browser |
 | `doctor` | Check config, setup, look, assets and agent files (changes nothing) |
 | `voices [--try V] [--set V] [--rate R]` | List, hear or choose the voice |
@@ -189,7 +203,7 @@ Run from the folder with `labs.config.json`.
 | `style list`, `style use <name>`, `style check` | The ready-made styles; start from one (or from a folder with a style of your own); test the rules of yours |
 | `style try [name ...]` | One picture to judge a style by: figures, slides and a simulation. With names: styles side by side |
 | `template [list\|use T NAME\|eject T\|add NAME PATH]` | Start a figure, sim, video or deck from a template; keep, change and add the project's own |
-| `update [--check] [--force]` | Refresh the managed instruction files, the `AGENTS.md` block and the visual core after an upgrade |
+| `update [--check] [--force]` | Refresh the visual core after an upgrade, and the copies of the instructions if the project keeps them |
 | `sync-assets [--check]` | Copy only the visual core |
 | `check-figures [file ...]` | Colour, font, text size and motion checks for figures, translations that differ, pages that show a figure in the wrong language, and the rules of simulations (put it in CI) |
 | `translate-figures [--words] [name ...]` | Makes `<name>_nl.svg` from the figure and its words in `<name>.nl.json`; `--words` makes or completes that list |
@@ -209,7 +223,9 @@ npx brisingo update      # refreshes managed files; lists files you edited and k
 npx brisingo doctor
 ```
 
-Managed files carry a "Managed by Brisingo" header with a hash. `update` replaces them only when you have not edited them; `--force` overwrites local edits. Your config, tokens, project instruction files and sources are never touched.
+A project from before 0.11 keeps its copies of the instructions. To use `guide` instead, run `npx brisingo agent-files remove`, then `npx brisingo init --agents-line`. Files you edited and your own project files stay.
+
+These copies carry a "Managed by Brisingo" header with a hash. `update` replaces them only when you have not edited them; `--force` overwrites local edits. Your config, tokens, project instruction files and sources are never touched.
 
 ## CI
 
