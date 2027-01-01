@@ -53,7 +53,7 @@
 @media(max-width:520px){.m-header .phone{display:inline-flex}.m-header .m-search{display:none}.m-header .m-logo svg{height:calc(var(--m-logo-height,40px)*.82)}.m-header .m-wrap{gap:0 2px}.m-header nav{gap:0 18px;font-size:16px}}
 @media(max-width:360px){.m-header .m-logo svg{height:calc(var(--m-logo-height,40px)*.7)}.m-header .m-wrap{gap:0}.m-header .m-icon{width:38px}.m-header .plain{padding:0 6px}.m-header nav{gap:0 13px}}
 
-/* Footer: links first, then the credit and the year. */
+/* Footer: the Mirloom credit (a link to mirloomstudios.com) on the left, the site's links in the middle, the year on the right. */
 .m-footer{border-top:1px solid var(--m-line);background:var(--m-header-ground,var(--m-canvas));color:var(--m-muted);font:400 16px/1.5 var(--m-font-ui)}
 .m-footer .m-wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 40px;padding-block:32px}
 .m-footer nav{display:flex;flex-wrap:wrap;gap:0 24px}
