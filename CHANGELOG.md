@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.11.1
 
 - **`setup` no longer downloads the voices (350 MB).** The first video or `voices --try` does it, so a project with only figures, slides or simulations never does. `setup --models` downloads them straight away; `--no-models` is no longer needed.
 - `setup --check` and `doctor` no longer count missing voices as a problem.

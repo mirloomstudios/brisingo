@@ -113,20 +113,20 @@ section{padding-block:clamp(60px,7.5vw,104px)}.band{background:var(--brisingo-su
   <h2>Get started</h2><p class="lead">Brisingo is a free package that you add to a project: a website, a course, documentation, or an empty folder for your next talk. It gives your coding agent the instructions and tools to make the visuals.</p>
   <div class="two go">
   <ol>
-    <li><h3>1. Add it to your project</h3><p>Open a terminal in the folder of your project and run:</p>
+    <li><h3>1. Add it to your project</h3><p>Open a terminal in the folder of your project and run the commands below. In an empty folder, run <code>npm init -y</code> first.</p>
       <pre class="br-code">npm install --save-dev brisingo
 npx brisingo init</pre>
-      <p class="br-muted">The second command asks for a name and a voice, and prepares your project.</p></li>
+      <p class="br-muted">The second command asks for a name and a voice. Say yes when it offers a line for <code>AGENTS.md</code>: that is how your agent finds Brisingo.</p></li>
     <li><h3>2. Install what it needs</h3>
       <pre class="br-code">npx brisingo setup
 npx brisingo doctor</pre>
-      <p class="br-muted"><code>setup</code> gets the voices for videos and looks for your browser. <code>doctor</code> tells you what is still missing.</p></li>
+      <p class="br-muted"><code>setup</code> prepares Python for videos and looks for your browser. <code>doctor</code> tells you what is still missing.</p></li>
     <li><h3>3. Ask your agent</h3><p>Open your coding agent in the same folder and ask:</p>
       <p class="ask">Set up the Brisingo look for this project.</p>
       <p class="br-muted">It asks what you like and shows you a sample. After that, ask for your first visual.</p></li>
   </ol>
   <div><dl class="facts"><div><dt>What you need</dt><dd>A coding agent, Node 20 or newer, and Microsoft Edge or Google Chrome.</dd></div>
-    <div><dt>Only for videos</dt><dd>Python 3.10 to 3.13, and about 350 MB for the voices. No videos? Run <code>npx brisingo setup --no-models</code> to skip the voices.</dd></div>
+    <div><dt>Only for videos</dt><dd>Python 3.10 to 3.13, and about 350 MB for the voices. Your first video downloads them.</dd></div>
     <div><dt>The voices run on your own computer</dt><dd>No account and no costs, and you may publish the sound.</dd></div>
     <div><dt>Everything stays in your project</dt><dd>The visuals, their sources and your own templates are ordinary files in your folder.</dd></div></dl>
     <p class="guide"><a class="m-button" href="https://github.com/mirloomstudios/brisingo#readme">Read the full guide on GitHub</a></p></div>
